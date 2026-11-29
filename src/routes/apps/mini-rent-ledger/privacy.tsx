@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  LegalSection,
-  MiniRentLedgerLegalPage,
-  legalLinkClass,
-} from "../../../components/MiniRentLedgerLegalPage";
+import { AppLegalPage, LegalSection, legalLinkClass } from "../../../components/AppLegalPage";
+import { miniRentLedger } from "../../../lib/mini-rent-ledger";
 
 const title = "Privacy Policy — Mini Rent Ledger — End iT";
 const description =
@@ -29,9 +26,10 @@ export const Route = createFileRoute("/apps/mini-rent-ledger/privacy")({
 
 function MiniRentLedgerPrivacyPage() {
   return (
-    <MiniRentLedgerLegalPage
-      title="Privacy Policy"
-      related={{ href: "/apps/mini-rent-ledger/terms", label: "Terms of Use" }}
+    <AppLegalPage
+      app={miniRentLedger}
+      document="privacy"
+      lastUpdated={{ dateTime: "2026-11-29", label: "29 November 2026" }}
     >
       <p>
         This Privacy Policy explains how Mini Rent Ledger handles the rental records you enter and
@@ -62,7 +60,7 @@ function MiniRentLedgerPrivacyPage() {
       </LegalSection>
       <LegalSection title="3. Information stored on your device">
         <p>Depending on what you enter and which features you use, the app may store:</p>
-        <ul className="list-disc space-y-2 pl-6">
+        <ul>
           <li>Your workspace name and property, room or unit descriptions and addresses.</li>
           <li>Tenant names, contact details, emergency contact details and notes.</li>
           <li>
@@ -126,7 +124,7 @@ function MiniRentLedgerPrivacyPage() {
           contact information. Eligibility depends on your device settings, operating system and the
           backup provider’s limits.
         </p>
-        <ul className="list-disc space-y-2 pl-6">
+        <ul>
           <li>
             <strong>Android 12 and later.</strong> Eligible system cloud backups may include the
             ledger. The app retains its exclusion rules for direct device-to-device transfer.
@@ -217,6 +215,6 @@ function MiniRentLedgerPrivacyPage() {
           records.
         </p>
       </LegalSection>
-    </MiniRentLedgerLegalPage>
+    </AppLegalPage>
   );
 }

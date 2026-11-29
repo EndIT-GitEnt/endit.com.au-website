@@ -1,9 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  LegalSection,
-  MiniRentLedgerLegalPage,
-  legalLinkClass,
-} from "../../../components/MiniRentLedgerLegalPage";
+import { AppLegalPage, LegalSection, legalLinkClass } from "../../../components/AppLegalPage";
+import { miniRentLedger } from "../../../lib/mini-rent-ledger";
 
 const title = "Terms of Use — Mini Rent Ledger — End iT";
 const description =
@@ -29,9 +26,10 @@ export const Route = createFileRoute("/apps/mini-rent-ledger/terms")({
 
 function MiniRentLedgerTermsPage() {
   return (
-    <MiniRentLedgerLegalPage
-      title="Terms of Use"
-      related={{ href: "/apps/mini-rent-ledger/privacy", label: "Privacy Policy" }}
+    <AppLegalPage
+      app={miniRentLedger}
+      document="terms"
+      lastUpdated={{ dateTime: "2026-11-29", label: "29 November 2026" }}
     >
       <p>
         These Terms of Use apply to Mini Rent Ledger, an app by End iT for small landlords and
@@ -194,6 +192,6 @@ function MiniRentLedgerTermsPage() {
           these terms.
         </p>
       </LegalSection>
-    </MiniRentLedgerLegalPage>
+    </AppLegalPage>
   );
 }
