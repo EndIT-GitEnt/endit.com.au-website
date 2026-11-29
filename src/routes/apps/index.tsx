@@ -59,6 +59,7 @@ function AppsIndexPage() {
                 name="Pocket Key Manager"
                 icon="/assets/app/pocket_key_manager/web/icon-192.png"
                 iconAlt="Pocket Key Manager icon"
+                status="In development"
                 description="Offline-first mobile app for managing physical keys across properties, workplaces, facilities, mining, industrial sites and organisations."
               />
               <AppCard {...miniRentLedger} />

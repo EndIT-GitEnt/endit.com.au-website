@@ -103,14 +103,15 @@ function PKMTermsPage() {
             </p>
             <p>Support: {emailLink}</p>
             <p>Postal address: PO Box 1188, South Perth WA 6151, Australia</p>
-            <p>Last updated: 15 June 2026</p>
+            <p>Last updated: 29 November 2026</p>
           </div>
         </div>
 
         <div className="space-y-10">
           <Section title="1. Introduction">
             <p>
-              These Terms of Use apply to the Pocket Key Manager mobile app published by End iT.
+              These Terms of Use apply to Pocket Key Manager, a mobile app from End iT that is in
+              development for Android and iOS.
             </p>
             <p>
               By downloading, installing, accessing, or using Pocket Key Manager, you agree to these
@@ -135,7 +136,7 @@ function PKMTermsPage() {
               <li>locks and lock access;</li>
               <li>people and key holders;</li>
               <li>bookings;</li>
-              <li>key issue and return workflows;</li>
+              <li>key Checkout and Return workflows;</li>
               <li>damaged, lost, recovered, repaired, and retired key states;</li>
               <li>audit logs;</li>
               <li>backup and restore files.</li>
@@ -164,13 +165,13 @@ function PKMTermsPage() {
             </p>
           </Section>
 
-          <Section title="4. Local-only app model">
+          <Section title="4. Local storage and End iT services">
             <p>Pocket Key Manager is designed to operate offline and locally on the device.</p>
             <p>End iT does not operate a backend server for the app.</p>
             <p>End iT does not:</p>
             <ul className="ml-4 list-disc space-y-1">
               <li>host your app database;</li>
-              <li>cloud sync your data;</li>
+              <li>operate a cloud backup or sync service for the app;</li>
               <li>provide user accounts;</li>
               <li>remotely administer your records;</li>
               <li>remotely access your operational data;</li>
@@ -211,15 +212,13 @@ function PKMTermsPage() {
             </p>
           </Section>
 
-          <Section title="6. PIN and biometric unlock">
+          <Section title="6. Device access controls">
             <p>
-              Pocket Key Manager may include local access protection features such as PIN unlock and
-              biometric unlock.
+              Pocket Key Manager relies on your device lock and operating-system access controls.
+              The app opens or resumes directly once the operating system allows access. You are
+              responsible for controlling who can use the unlocked device.
             </p>
-            <p>
-              These features are intended to reduce casual or unauthorised local access to the app.
-            </p>
-            <p>They do not replace:</p>
+            <p>You and your organisation remain responsible for:</p>
             <ul className="ml-4 list-disc space-y-1">
               <li>physical key-control procedures;</li>
               <li>device management policies;</li>
@@ -237,9 +236,17 @@ function PKMTermsPage() {
             </p>
           </Section>
 
-          <Section title="7. Backups, exports, imports, and restores">
+          <Section title="7. Manual backups and restores">
             <p>
-              Pocket Key Manager may allow users to export, import, share, or restore backup files.
+              Open <strong>More → Backup &amp; Restore</strong> and choose{" "}
+              <strong>Full Backup</strong> to save a copy of your key-management records. Choose{" "}
+              <strong>Import from File</strong> to select a compatible backup. You can do this with
+              the phone's cloud backup setting turned off.
+            </p>
+            <p>
+              A Full Backup restore replaces the current key-management records. Review the preview
+              before confirming. The app attempts to create a local safety copy first. If that
+              fails, you can cancel or explicitly choose to continue.
             </p>
             <p>Backup files may contain sensitive operational data, including information about:</p>
             <ul className="ml-4 list-disc space-y-1">
@@ -249,8 +256,8 @@ function PKMTermsPage() {
               <li>key holders;</li>
               <li>bookings;</li>
               <li>audit logs;</li>
-              <li>issue history;</li>
-              <li>return history;</li>
+              <li>Checkout and Return history;</li>
+              <li>signature acknowledgements, where recorded;</li>
               <li>damaged keys;</li>
               <li>lost keys;</li>
               <li>recovered keys;</li>
@@ -278,18 +285,25 @@ function PKMTermsPage() {
             </p>
           </Section>
 
-          <Section title="8. No automatic End iT cloud sync or account recovery">
+          <Section title="8. Phone-managed cloud backup and recovery">
             <p>
-              Pocket Key Manager does not provide automatic End iT cloud sync or End iT account
-              recovery.
+              The first public release is planned to allow eligible app data in Android cloud backup
+              on Android 12 and later and in iCloud Backup on iOS, when the phone's backup service
+              is enabled. On Android 7 to 11, use a manual Full Backup file. This policy does not
+              include direct Android device-to-device transfer or cross-platform transfer. See the
+              Privacy Policy for what each service can back up.
             </p>
             <p>
-              If a device is lost, damaged, wiped, replaced, inaccessible, or stolen, app data may
-              be lost unless you have created and safely stored a usable backup.
+              Your phone and backup provider manage the account, backup timing, retention, and
+              restore. End iT operates no backup or sync service for the app, receives no data from
+              phone backups, and cannot recover your provider account or restore the backup for you.
             </p>
             <p>
-              You should test your backup and restore procedures before relying on the app in an
-              operational setting.
+              If your device is lost, damaged, wiped, replaced, inaccessible, or stolen, recovery
+              depends on a usable manual backup or an available, eligible phone backup. A phone
+              backup may be unavailable or may lack recent changes. Keep a manual Full Backup in an
+              authorised location you can access if the device is lost, and test your backup and
+              restore procedures before relying on the app in an operational setting.
             </p>
           </Section>
 
@@ -300,7 +314,7 @@ function PKMTermsPage() {
             </p>
             <p>This includes decisions about:</p>
             <ul className="ml-4 list-disc space-y-1">
-              <li>issuing keys;</li>
+              <li>checking out keys;</li>
               <li>returning keys;</li>
               <li>approving bookings;</li>
               <li>marking keys as lost;</li>
@@ -328,7 +342,7 @@ function PKMTermsPage() {
               <li>record information you are not authorised to record;</li>
               <li>access information you are not authorised to access;</li>
               <li>
-                misrepresent key custody, issue, return, loss, damage, repair, recovery, or
+                misrepresent key custody, Checkout, Return, loss, damage, repair, recovery, or
                 retirement records;
               </li>
               <li>bypass workplace security procedures;</li>
@@ -375,8 +389,8 @@ function PKMTermsPage() {
           <Section title="13. Third-party platforms and services">
             <p>
               Pocket Key Manager may rely on mobile operating system features and app store
-              services, including Android, iOS, file picker, sharing, secure storage, and biometric
-              systems.
+              services, including Android and iOS device access controls, file selection, sharing,
+              and the phone's cloud backup service.
             </p>
             <p>
               Your use of those platforms and services may also be subject to the terms and privacy
@@ -560,10 +574,14 @@ function PKMTermsPage() {
               End iT may suspend or stop providing the app if necessary, including for legal,
               security, operational, business, or app store reasons.
             </p>
-            <p>Uninstalling the app may delete local app data from the device.</p>
             <p>
-              You should export any required backup before uninstalling, subject to your
-              organisation's policies.
+              Reset App in Settings clears the local key-management records, audit history,
+              organisation setup, and app settings. Uninstalling the app may also delete local data.
+              Files you exported and any backup held by the phone's provider are managed separately.
+            </p>
+            <p>
+              You should export any required backup before resetting or uninstalling, subject to
+              your organisation's policies.
             </p>
           </Section>
 

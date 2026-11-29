@@ -134,7 +134,7 @@ const PRINCIPLES = [
   {
     Icon: LockIcon,
     title: "Your data, your control",
-    desc: "Operational data stays on your device. Backups are user-controlled files.",
+    desc: "Our apps store operational data on your device. See each app for its backup options.",
   },
 ];
 
@@ -145,20 +145,24 @@ const featuredApps = [
     name: "Pocket Key Manager",
     href: "/apps/pocket-key-manager",
     icon: "/assets/app/pocket_key_manager/web/icon-192.png",
-    iconAlt: "Pocket Key Manager icon",
     description: "Offline physical key management for properties, workplaces and organisations.",
+    release: { status: "In development", availability: "Planned for Android and iOS." },
     screenshots: [
       {
-        src: "/assets/app/pocket_key_manager/Sreenshots/Dashboard.jpg",
-        alt: "Pocket Key Manager dashboard overview",
+        src: "/assets/app/pocket_key_manager/Sreenshots/Keys.jpg",
+        alt: "Pocket Key Manager development preview showing key profiles",
       },
       {
-        src: "/assets/app/pocket_key_manager/Sreenshots/Bookings_Booking.jpg",
-        alt: "Pocket Key Manager booking detail screen",
+        src: "/assets/app/pocket_key_manager/Sreenshots/Key_Exceptions.jpg",
+        alt: "Pocket Key Manager development preview showing key exceptions",
       },
     ],
   },
-  { ...miniRentLedger, iconAlt: "", screenshots: [] },
+  {
+    ...miniRentLedger,
+    release: { status: "Coming soon", availability: "Coming soon for Android and iOS." },
+    screenshots: [],
+  },
 ];
 
 function HomePage() {
@@ -257,7 +261,7 @@ function HomePage() {
           </div>
 
           <div className="space-y-6">
-            {featuredApps.map(({ name, href, icon, iconAlt, description, screenshots }) => (
+            {featuredApps.map(({ name, href, icon, description, release, screenshots }) => (
               <article
                 key={href}
                 className="overflow-hidden rounded border border-[#1e1e1e] bg-[#111]"
@@ -270,7 +274,7 @@ function HomePage() {
                   <div className="mb-7 shrink-0 lg:mb-0">
                     <img
                       src={icon}
-                      alt={iconAlt}
+                      alt=""
                       width={192}
                       height={192}
                       className="h-20 w-20 rounded-2xl object-contain"
@@ -280,15 +284,13 @@ function HomePage() {
                     <div className="mb-3 flex flex-wrap items-center gap-3">
                       <h3 className="text-2xl font-black tracking-tight text-[#f5f5f5]">{name}</h3>
                       <span className="rounded-full bg-[#fbbf24]/10 px-3 py-1 text-xs font-semibold text-[#fbbf24]">
-                        Coming soon
+                        {release.status}
                       </span>
                     </div>
                     <p className="mb-2 text-base leading-relaxed text-[#f5f5f5]/70">
                       {description}
                     </p>
-                    <p className="mb-6 text-sm text-[#f5f5f5]/60">
-                      Coming soon for Android and iOS.
-                    </p>
+                    <p className="mb-6 text-sm text-[#f5f5f5]/60">{release.availability}</p>
                     <div className="mb-7 flex flex-wrap gap-2">
                       {["Android", "iOS", "Offline-first", "No End iT backend"].map((tag) => (
                         <span

@@ -94,7 +94,7 @@ function PKMPrivacyPage() {
             </p>
             <p>Support: {emailLink}</p>
             <p>Postal address: PO Box 1188, South Perth WA 6151, Australia</p>
-            <p>Last updated: 15 June 2026</p>
+            <p>Last updated: 29 November 2026</p>
           </div>
         </div>
 
@@ -111,21 +111,24 @@ function PKMPrivacyPage() {
               <li>locks and lock access;</li>
               <li>people and key holders;</li>
               <li>bookings;</li>
-              <li>key issue and return workflows;</li>
+              <li>key Checkout and Return workflows;</li>
               <li>damaged, lost, recovered, repaired, and retired key states;</li>
               <li>audit logs;</li>
               <li>backup and restore files.</li>
             </ul>
-            <p>Pocket Key Manager is designed to operate locally on the user's device.</p>
+            <p>
+              Pocket Key Manager is in development for Android and iOS. This policy describes the
+              app and the backup options planned for its first public release.
+            </p>
+            <p>Pocket Key Manager stores and uses operational data on the user's device.</p>
             <p>End iT does not operate a backend server for Pocket Key Manager.</p>
             <p>
               End iT does not collect, receive, access, sell, analyse, track, or transmit the
               operational data entered into the app.
             </p>
             <p>
-              However, the app itself may store operational data locally on the user's device.
-              Depending on how the app is used, that local data may include personal information and
-              sensitive operational information.
+              Depending on how the app is used, records held on the device may include personal
+              information and sensitive operational information.
             </p>
             <p>
               This Privacy Policy explains what the app stores locally, what End iT does and does
@@ -150,14 +153,14 @@ function PKMPrivacyPage() {
             </p>
           </Section>
 
-          <Section title="3. Local-only and offline-first design">
+          <Section title="3. Offline-first design and End iT services">
             <p>
               Pocket Key Manager is designed to work offline and store app data locally on the
               device.
             </p>
             <p>End iT does not provide:</p>
             <ul className="ml-4 list-disc space-y-1">
-              <li>cloud sync;</li>
+              <li>cloud backup or sync;</li>
               <li>hosted databases;</li>
               <li>user accounts;</li>
               <li>server-side app data processing;</li>
@@ -188,8 +191,8 @@ function PKMPrivacyPage() {
               <li>names or identifiers of key holders;</li>
               <li>employee, contractor, visitor, or personnel references entered by the user;</li>
               <li>booking records;</li>
-              <li>key issue records;</li>
-              <li>key return records;</li>
+              <li>key Checkout and Return records;</li>
+              <li>signature acknowledgements, where recorded;</li>
               <li>lost key records;</li>
               <li>damaged key records;</li>
               <li>recovered key records;</li>
@@ -217,11 +220,10 @@ function PKMPrivacyPage() {
               <li>lock records;</li>
               <li>lock access records;</li>
               <li>booking records;</li>
-              <li>issue and return records;</li>
+              <li>Checkout and Return records;</li>
+              <li>signature acknowledgements;</li>
               <li>audit logs;</li>
-              <li>backup files;</li>
-              <li>PINs;</li>
-              <li>biometric data;</li>
+              <li>backup files and device backup data;</li>
               <li>analytics events;</li>
               <li>advertising identifiers;</li>
               <li>location tracking data;</li>
@@ -237,8 +239,8 @@ function PKMPrivacyPage() {
 
           <Section title="6. Local database storage">
             <p>
-              Pocket Key Manager stores app data locally on the device using a local database, such
-              as SQLite/Drift.
+              Pocket Key Manager stores the live operational records in a local database on the
+              device. App preferences are also stored on the device.
             </p>
             <p>
               Because the data is stored locally, End iT cannot view it, recover it, remotely delete
@@ -255,33 +257,36 @@ function PKMPrivacyPage() {
             </p>
           </Section>
 
-          <Section title="7. PIN and biometric unlock">
+          <Section title="7. Device access controls">
             <p>
-              Pocket Key Manager may provide local app access protection using a PIN and/or
-              biometric unlock.
+              Pocket Key Manager relies on your device lock and operating-system access controls.
+              The app opens or resumes directly once the operating system allows access. Anyone who
+              can use an unlocked device may be able to open the app and see its records.
             </p>
             <p>
-              PIN security uses salted hash storage. The app is not designed to store the plain text
-              PIN.
+              The operating system handles device passcodes and any biometrics you enable for device
+              unlock. Pocket Key Manager does not receive or store those credentials.
             </p>
             <p>
-              Biometric unlock uses the device operating system's biometric system, such as Face ID,
-              Touch ID, fingerprint unlock, or the Android biometric system.
-            </p>
-            <p>
-              Pocket Key Manager does not receive or store the user's actual fingerprint, face scan,
-              biometric template, or biometric identity data.
-            </p>
-            <p>
-              PIN and biometric unlock can help protect local access to the app. They do not replace
-              proper organisational key-control policies, workplace access procedures, device
-              security controls, staff authorisation checks, audit procedures, incident reporting,
-              or physical key security measures.
+              Continue to apply organisational key-control policies, workplace access procedures,
+              staff authorisation checks, audit procedures, incident reporting, and physical key
+              security measures.
             </p>
           </Section>
 
           <Section title="8. Backup, export, import, and sharing">
-            <p>Pocket Key Manager may allow users to export, import, or share backup files.</p>
+            <p>
+              In <strong>More → Backup &amp; Restore</strong>, choose <strong>Full Backup</strong>{" "}
+              to export your key-management records to a location you choose. Use{" "}
+              <strong>Import from File</strong> to select a compatible backup file. These manual
+              actions are available independently of the phone's backup setting.
+            </p>
+            <p>
+              A Full Backup restore replaces the current key-management records. The app previews
+              the restore before you confirm it and attempts to create a local safety copy of the
+              existing records. If the safety copy cannot be created, you can cancel or explicitly
+              choose to continue.
+            </p>
             <p>Exported backup files may contain sensitive operational data, including:</p>
             <ul className="ml-4 list-disc space-y-1">
               <li>key records;</li>
@@ -289,7 +294,8 @@ function PKMPrivacyPage() {
               <li>lock access records;</li>
               <li>key holder names or identifiers;</li>
               <li>booking records;</li>
-              <li>issue and return history;</li>
+              <li>Checkout and Return history;</li>
+              <li>signature acknowledgements, where recorded;</li>
               <li>damaged key records;</li>
               <li>lost key records;</li>
               <li>recovered key records;</li>
@@ -331,8 +337,33 @@ function PKMPrivacyPage() {
             </p>
           </Section>
 
-          <Section title="10. Device, operating system, and third-party services">
-            <p>Pocket Key Manager runs on Android and iOS devices.</p>
+          <Section title="10. Phone-managed cloud backup and third-party services">
+            <p>
+              For the first public release, Pocket Key Manager plans to allow eligible app data to
+              be included in the phone's cloud backup when you enable that service in your device
+              settings.
+            </p>
+            <ul className="ml-4 list-disc space-y-1">
+              <li>
+                <strong>Android 12 and later.</strong> The live Pocket Key Manager database and app
+                preferences can be included in Android cloud backup.
+              </li>
+              <li>
+                <strong>Android 7 to 11.</strong> Use a manual Full Backup file for Pocket Key
+                Manager recovery.
+              </li>
+              <li>
+                <strong>iOS.</strong> Live Pocket Key Manager data can be included in iCloud Backup.
+                The app asks iOS to exclude the local state used to finish an interrupted app reset
+                from that backup.
+              </li>
+            </ul>
+            <p>
+              The device and backup provider control the account, settings, backup timing,
+              retention, and recovery. End iT does not receive these backups, operate the backup
+              service, or recover your account or data. This backup policy does not include direct
+              Android device-to-device transfer or cross-platform transfer.
+            </p>
             <p>
               Apple, Google, device manufacturers, operating systems, app stores, cloud backup
               services, email apps, file managers, and other third-party services may collect or
@@ -361,8 +392,16 @@ function PKMPrivacyPage() {
               <li>screenshots;</li>
               <li>app version information provided by the user;</li>
               <li>device information provided by the user;</li>
+              <li>a Support Diagnostics report that the user chooses to share;</li>
               <li>files or exported backup data attached by the user.</li>
             </ul>
+            <p>
+              Support Diagnostics generates a report on the device. It can include app and database
+              versions, the platform and OS version, the Android API level when available, record
+              counts, and data integrity summaries. The report omits names, key codes, signatures,
+              and record notes. Review the report before you copy it or include it in a message. The
+              app does not send diagnostics automatically.
+            </p>
             <p>
               Users should not send backup files, screenshots, database exports, or operational
               records to End iT unless they are authorised to do so and understand that those
@@ -394,6 +433,7 @@ function PKMPrivacyPage() {
             </p>
             <ul className="ml-4 list-disc space-y-1">
               <li>deleting records inside the app where available;</li>
+              <li>using Reset App in Settings to erase the local app data;</li>
               <li>deleting exported backup files;</li>
               <li>clearing app data through device settings;</li>
               <li>uninstalling the app;</li>
@@ -401,8 +441,9 @@ function PKMPrivacyPage() {
               <li>using organisational device management tools.</li>
             </ul>
             <p>
-              End iT cannot remotely delete local app data because End iT does not host or control
-              that data.
+              Reset App clears local data. Uninstalling may also clear it. To manage exported files
+              and any cloud backups, use the controls at the storage location or with the backup
+              provider. End iT cannot remotely delete your local data or your phone backups.
             </p>
             <p>
               If a user has sent information to End iT through a support request, they may contact{" "}
@@ -413,8 +454,8 @@ function PKMPrivacyPage() {
 
           <Section title="14. Data security">
             <p>
-              Pocket Key Manager includes local access protection features, such as PIN and
-              biometric unlock, where enabled.
+              Device access controls and the safeguards you apply to stored backup copies help
+              protect your Pocket Key Manager records.
             </p>
             <p>
               However, no mobile app, device, backup process, file export, or storage method can be
@@ -469,10 +510,9 @@ function PKMPrivacyPage() {
               operational app data to End iT servers.
             </p>
             <p>
-              If a user chooses to send support information, email attachments, screenshots, or
-              backup files to End iT or another service, that information may be processed in
-              locations determined by the relevant email, hosting, cloud, app store, or support
-              service providers.
+              If a user enables phone cloud backup or chooses to send support information or backup
+              files to End iT or another service, the relevant provider may process the information
+              in locations it determines.
             </p>
             <p>
               Users and organisations should not send sensitive operational data outside approved
