@@ -1,6 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BriefcaseBusiness, Building2, House, Shield, Users, Wrench } from "lucide-react";
 import { AppOverviewPage } from "../../../components/AppOverviewPage";
+import {
+  BriefcaseIcon,
+  BuildingIcon,
+  HomeIcon,
+  ShieldIcon,
+  UsersIcon,
+  WrenchIcon,
+} from "../../../components/PocketKeyManagerAudienceIcons";
 import {
   pocketKeyManagerScreenshots,
   screenshotSize,
@@ -42,36 +49,36 @@ const audiences = [
     title: "Property managers",
     description:
       "Track key copies across multiple properties and tenants. Know exactly who holds what key, and when.",
-    Icon: Building2,
+    Icon: BuildingIcon,
   },
   {
     title: "Landlords",
     description: "Manage master keys, spare copies, and access records for your rental properties.",
-    Icon: House,
+    Icon: HomeIcon,
   },
   {
     title: "Workplaces",
     description:
       "Control access to offices, server rooms, storage areas, and shared spaces with a clear audit trail.",
-    Icon: BriefcaseBusiness,
+    Icon: BriefcaseIcon,
   },
   {
     title: "Facilities teams",
     description:
       "Maintain full visibility over locks, key copies, and who holds access across your facilities.",
-    Icon: Wrench,
+    Icon: WrenchIcon,
   },
   {
     title: "Mining and industrial sites",
     description:
       "Manage physical key control in remote or low-connectivity environments where offline operation is essential.",
-    Icon: Shield,
+    Icon: ShieldIcon,
   },
   {
     title: "Organisations managing shared keys",
     description:
       "Any team that needs to track, check out, and recover physical keys in a structured, accountable way.",
-    Icon: Users,
+    Icon: UsersIcon,
   },
 ];
 
@@ -156,7 +163,7 @@ function PKMPage() {
     <AppOverviewPage
       name="Pocket Key Manager"
       appPath="/apps/pocket-key-manager"
-      brand={{ icon: "/assets/app/pocket_key_manager/web/icon-192.png" }}
+      icon="/assets/app/pocket_key_manager/web/icon-192.png"
       description="Offline physical key management for properties, workplaces and organisations."
       privacyNotice="Offline-first. No End iT backend. Your operational data stays under your control."
       audiences={audiences}
@@ -192,7 +199,7 @@ function PKMPage() {
       availability={{
         title: "In development for Android and iOS",
         description: "Pocket Key Manager has yet to be released on Google Play or the App Store.",
-        status: "In development",
+        status: "in development",
       }}
     />
   );

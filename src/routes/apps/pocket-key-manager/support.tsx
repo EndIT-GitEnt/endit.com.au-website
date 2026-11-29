@@ -85,9 +85,12 @@ function PKMSupportPage() {
       privacyNote={
         <>
           <p>
-            Please <strong>do not send backup files or sensitive operational data</strong> from the
-            app in your support email unless you are authorised to do so and have assessed the
-            sensitivity of the information.
+            Please{" "}
+            <strong className="text-[#f5f5f5]">
+              do not send backup files or sensitive operational data
+            </strong>{" "}
+            from the app in your support email unless you are authorised to do so and have assessed
+            the sensitivity of the information.
           </p>
           <p>
             Backup files may contain sensitive information about your key holders, keys, locks,
@@ -117,7 +120,7 @@ function PKMSupportPage() {
                 you can reach if you lose or replace your device. A local file location works
                 offline, even with phone backup turned off.
               </p>
-              <p>
+              <p className="mt-3">
                 To restore, select <strong>Import from File</strong>, choose a compatible file and
                 review the preview before confirming. A Full Backup restore replaces the current
                 key-management data on the device. Supported older Keys &amp; Locks files can be
@@ -136,7 +139,7 @@ function PKMSupportPage() {
                 your phone settings. Your phone's backup service controls the account, timing and
                 recovery. Recovery depends on a usable backup from that service.
               </p>
-              <p>
+              <p className="mt-3">
                 Use a manual Full Backup on Android 7–11 or when phone backup is unavailable. Direct
                 Android device transfer and transfer between Android and iOS are outside this
                 phone-managed backup policy.
