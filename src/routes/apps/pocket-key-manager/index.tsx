@@ -10,13 +10,13 @@ export const Route = createFileRoute("/apps/pocket-key-manager/")({
       {
         name: "description",
         content:
-          "Pocket Key Manager is an offline-first mobile app for managing physical keys across properties, workplaces, facilities, mining, industrial sites and organisations. Coming soon for Android and iOS.",
+          "Pocket Key Manager is an offline-first mobile app for managing physical keys across properties, workplaces, facilities, mining, industrial sites and organisations. In development for Android and iOS.",
       },
       { property: "og:title", content: "Pocket Key Manager — End iT" },
       {
         property: "og:description",
         content:
-          "Offline physical key management for properties, workplaces and organisations. Coming soon for Android and iOS.",
+          "Offline physical key management for properties, workplaces and organisations. In development for Android and iOS.",
       },
       { property: "og:type", content: "website" },
       {
@@ -69,7 +69,7 @@ const BUILT_FOR = [
   {
     title: "Organisations managing shared keys",
     description:
-      "Any team that needs to track, issue, and recover physical keys in a structured, accountable way.",
+      "Any team that needs to track, check out, and recover physical keys in a structured, accountable way.",
     Icon: UsersIcon,
   },
 ];
@@ -78,7 +78,7 @@ const FEATURES = [
   {
     title: "Physical key copy tracking",
     description:
-      "Track individual physical key copies with unique identifiers, issue status, and full history.",
+      "Track individual physical key copies with unique identifiers, current status, and history.",
   },
   {
     title: "Locks and access profiles",
@@ -90,13 +90,12 @@ const FEATURES = [
   },
   {
     title: "Bookings",
-    description:
-      "Schedule key issue and return events for planned access or shift-based operations.",
+    description: "Reserve specific key copies for planned access or shift-based operations.",
   },
   {
-    title: "Issue and return workflows",
+    title: "Checkout and return workflows",
     description:
-      "Record when keys are issued and returned, building a clear operational audit trail.",
+      "Record when keys are checked out and returned, building a clear operational audit trail.",
   },
   {
     title: "Lost, damaged, recovered and retired key states",
@@ -104,13 +103,12 @@ const FEATURES = [
   },
   {
     title: "Audit logs",
-    description:
-      "Maintain a complete local history of all key events, issues, returns, and state changes.",
+    description: "Review a local history of checkouts, returns and other key changes.",
   },
   {
-    title: "Backup and restore files",
+    title: "Manual backup and restore",
     description:
-      "Export and import your data using user-controlled backup files. No cloud required.",
+      "Save a Full Backup to a location you choose and restore from a compatible file offline.",
   },
 ];
 
@@ -128,12 +126,12 @@ const HOW_IT_WORKS = [
   {
     step: "3",
     label: "Book keys",
-    desc: "Schedule upcoming issues for planned access or shifts.",
+    desc: "Reserve key copies for planned access or shifts.",
   },
   {
     step: "4",
-    label: "Issue keys",
-    desc: "Record key issue events to track who has each copy.",
+    label: "Check out keys",
+    desc: "Record a checkout to track who has each copy.",
   },
   {
     step: "5",
@@ -153,41 +151,21 @@ const PRIVACY_POINTS = [
   "No analytics or performance tracking",
   "No advertising or ad networks",
   "No third-party tracking SDKs",
-  "No automatic cloud sync or uploads",
+  "No End iT backup or sync service",
   "No app accounts or user registration",
-  "Backups are user-controlled export files",
+  "Manual Full Backup works offline",
 ];
 
 const SCREENSHOTS = [
-  {
-    src: "/assets/app/pocket_key_manager/Sreenshots/Dashboard.jpg",
-    alt: "Pocket Key Manager dashboard showing keys issued, overdue keys, available keys, sites, locks and key profiles at a glance",
-    caption: "Dashboard",
-  },
   {
     src: "/assets/app/pocket_key_manager/Sreenshots/Keys.jpg",
     alt: "Keys screen listing key profiles including Master Access and Standard Entry",
     caption: "Key profiles",
   },
   {
-    src: "/assets/app/pocket_key_manager/Sreenshots/Bookings_Booking.jpg",
-    alt: "Booking detail screen showing scheduled key requirements and one-tap issue actions",
-    caption: "Bookings",
-  },
-  {
     src: "/assets/app/pocket_key_manager/Sreenshots/Key_Exceptions.jpg",
     alt: "Key exceptions screen tracking lost and damaged keys with status filter tabs",
     caption: "Key exceptions",
-  },
-  {
-    src: "/assets/app/pocket_key_manager/Sreenshots/More.jpg",
-    alt: "More menu listing all app features: People, Issue Key, Key Exceptions, Audit Log, Backup and Restore, Settings, and Guide",
-    caption: "All features",
-  },
-  {
-    src: "/assets/app/pocket_key_manager/Sreenshots/Backup_And_Restore.jpg",
-    alt: "Backup and Restore screen with export and import options, confirming data stays entirely under user control",
-    caption: "Backup & restore",
   },
 ];
 
@@ -462,7 +440,7 @@ function PKMPage() {
           <p className="mx-auto mt-5 max-w-xl text-xl leading-relaxed text-[#f5f5f5]/70">
             Offline physical key management for properties, workplaces and organisations.
           </p>
-          <p className="mt-3 text-base text-[#f5f5f5]/45">Coming soon for Android and iOS.</p>
+          <p className="mt-3 text-base text-[#f5f5f5]/60">In development for Android and iOS.</p>
 
           <div className="mx-auto mt-8 max-w-xl rounded border border-[#fbbf24]/20 bg-[#fbbf24]/5 px-6 py-4 text-sm font-medium text-[#fbbf24]/80">
             Offline-first. No End iT backend. Your operational data stays under your control.
@@ -472,20 +450,20 @@ function PKMPage() {
             <button
               disabled
               aria-disabled="true"
-              title="Android release coming soon"
+              title="Android release in development"
               className="inline-flex cursor-not-allowed items-center gap-2.5 rounded border border-[#2a2a2a] bg-[#111] px-6 py-3 text-sm font-semibold text-[#f5f5f5]/30"
             >
               <AndroidIcon />
-              Android — coming soon
+              Android
             </button>
             <button
               disabled
               aria-disabled="true"
-              title="iOS release coming soon"
+              title="iOS release in development"
               className="inline-flex cursor-not-allowed items-center gap-2.5 rounded border border-[#2a2a2a] bg-[#111] px-6 py-3 text-sm font-semibold text-[#f5f5f5]/30"
             >
               <AppleIcon />
-              iOS — coming soon
+              iOS
             </button>
           </div>
         </div>
@@ -556,7 +534,7 @@ function PKMPage() {
               Simple, structured key management
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#f5f5f5]/50">
-              Create keys → assign access → book keys → issue keys → return keys → review audit
+              Create keys → assign access → book keys → check out keys → return keys → review audit
               history
             </p>
           </div>
@@ -590,7 +568,7 @@ function PKMPage() {
               See Pocket Key Manager in action
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
-              Real screens from the app — offline, private, and ready to use from day one.
+              Screens from an earlier development build. The interface may change before release.
             </p>
           </div>
           <div className="flex gap-4 overflow-x-auto pb-4 sm:gap-5">
@@ -641,7 +619,15 @@ function PKMPage() {
                   End iT does not collect, receive, access, sell, analyse, track, or transmit
                   operational app data.
                 </p>
-                <p>Backups are user-controlled export files.</p>
+                <p>
+                  Access to the app relies on your device’s screen lock and other access controls.
+                </p>
+                <p>
+                  For the first release, eligible app data may be included in your phone’s enabled
+                  cloud backup on Android 12 and later or in iCloud Backup on iOS. Your phone’s
+                  backup service manages backup and recovery. You can also save a manual Full Backup
+                  to a location you choose.
+                </p>
               </div>
               <div className="mt-8">
                 <a
@@ -677,11 +663,10 @@ function PKMPage() {
               Availability
             </p>
             <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-              Coming soon on Android and iOS
+              In development for Android and iOS
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
-              Pocket Key Manager is currently being prepared for release on Google Play and the App
-              Store.
+              Pocket Key Manager has yet to be released on Google Play or the App Store.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
@@ -689,7 +674,7 @@ function PKMPage() {
               <AndroidIcon />
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-[#f5f5f5]/50">
-                  Coming soon on
+                  Planned for
                 </p>
                 <p className="text-sm font-bold text-[#f5f5f5]">Google Play</p>
               </div>
@@ -698,7 +683,7 @@ function PKMPage() {
               <AppleIcon />
               <div>
                 <p className="text-[10px] uppercase tracking-wider text-[#f5f5f5]/50">
-                  Coming soon on the
+                  Planned for the
                 </p>
                 <p className="text-sm font-bold text-[#f5f5f5]">App Store</p>
               </div>

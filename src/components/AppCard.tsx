@@ -4,9 +4,17 @@ type AppCardProps = {
   icon: string;
   iconAlt?: string;
   description: string;
+  status?: string;
 };
 
-export function AppCard({ href, name, icon, iconAlt = "", description }: AppCardProps) {
+export function AppCard({
+  href,
+  name,
+  icon,
+  iconAlt = "",
+  description,
+  status = "Coming soon",
+}: AppCardProps) {
   return (
     <a
       href={href}
@@ -23,7 +31,7 @@ export function AppCard({ href, name, icon, iconAlt = "", description }: AppCard
             className="h-14 w-14 rounded-xl object-contain"
           />
           <span className="mt-1 rounded-full bg-[#fbbf24]/10 px-2.5 py-1 text-xs font-semibold text-[#fbbf24]">
-            Coming soon
+            {status}
           </span>
         </div>
         <h2 className="mb-2 text-base font-bold text-[#f5f5f5] transition-colors group-hover:text-[#fbbf24]">

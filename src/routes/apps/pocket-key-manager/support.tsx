@@ -53,8 +53,8 @@ function PKMSupportPage() {
           <section>
             <h2 className="mb-4 text-xl font-bold text-[#f5f5f5]">How to Get Support</h2>
             <p className="mb-6 text-sm leading-relaxed text-[#f5f5f5]/70">
-              For help with Pocket Key Manager, contact us by email. We read and respond to all
-              messages as promptly as possible.
+              Pocket Key Manager is in development ahead of its first public release. For help with
+              a development build, contact us by email.
             </p>
             <a
               href="mailto:support@endit.com.au"
@@ -78,8 +78,8 @@ function PKMSupportPage() {
                 <span className="font-semibold text-[#f5f5f5]">App name</span> — Pocket Key Manager
               </li>
               <li>
-                <span className="font-semibold text-[#f5f5f5]">App version</span> — visible in the
-                app's settings or about screen
+                <span className="font-semibold text-[#f5f5f5]">App version</span> — shown under{" "}
+                <strong>More → About &amp; Legal</strong> or in Support Diagnostics
               </li>
               <li>
                 <span className="font-semibold text-[#f5f5f5]">
@@ -102,6 +102,12 @@ function PKMSupportPage() {
                 not expose sensitive operational data
               </li>
             </ol>
+            <p className="mt-4 text-sm leading-relaxed text-[#f5f5f5]/70">
+              To share an optional report, open <strong>More → Support Diagnostics</strong>. The
+              report is generated on your device and can include app and operating system details,
+              record counts and technical references for integrity findings. Review it before
+              choosing <strong>Copy diagnostics</strong> and pasting it into your email.
+            </p>
           </section>
 
           {/* Privacy note */}
@@ -135,19 +141,38 @@ function PKMSupportPage() {
             <h2 className="mb-4 text-xl font-bold text-[#f5f5f5]">Data Recovery</h2>
             <div className="space-y-3 text-sm leading-relaxed text-[#f5f5f5]/70">
               <p>
-                Pocket Key Manager stores all data locally on your device. End iT does not operate a
-                backend server for the app and cannot remotely access, view, or recover your app
-                database.
+                Pocket Key Manager stores its working data on your device. End iT does not operate a
+                backup service or have remote access to your database or backups.
               </p>
-              <p>
-                If you experience data loss due to device failure, accidental deletion, or any other
-                reason, the only recovery option is a backup file created using the app's built-in
-                backup and restore feature.
-              </p>
-              <p>
-                We strongly recommend creating regular backups using the app and storing those
-                backup files in a secure location separate from your device.
-              </p>
+              <div>
+                <h3 className="mb-2 text-sm font-bold text-[#f5f5f5]">Manual backup files</h3>
+                <p>
+                  Open <strong>More → Backup &amp; Restore</strong> and select{" "}
+                  <strong>Full Backup</strong>. Choose where to save the JSON file. Keep a secure
+                  copy you can reach if you lose or replace your device. A local file location works
+                  offline, even with phone backup turned off.
+                </p>
+                <p className="mt-3">
+                  To restore, select <strong>Import from File</strong>, choose a compatible file and
+                  review the preview before confirming. A Full Backup restore replaces the current
+                  key-management data on the device. Supported older Keys &amp; Locks files can be
+                  merged into the current workspace.
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-2 text-sm font-bold text-[#f5f5f5]">Phone-managed recovery</h3>
+                <p>
+                  For the first release, eligible app data can be included in Android system cloud
+                  backup on Android 12 or later and in iCloud Backup on iOS when you enable backup
+                  in your phone settings. Your phone's backup service controls the account, timing
+                  and recovery. Recovery depends on a usable backup from that service.
+                </p>
+                <p className="mt-3">
+                  Use a manual Full Backup on Android 7–11 or when phone backup is unavailable.
+                  Direct Android device transfer and transfer between Android and iOS are outside
+                  this phone-managed backup policy.
+                </p>
+              </div>
             </div>
           </section>
 
