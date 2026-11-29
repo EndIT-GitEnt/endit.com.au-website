@@ -2,6 +2,10 @@ import { useState, useEffect, useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
+import {
+  pocketKeyManagerScreenshots,
+  screenshotSize,
+} from "../../../lib/pocket-key-manager-screenshots";
 
 export const Route = createFileRoute("/apps/pocket-key-manager/")({
   head: () => ({
@@ -154,19 +158,6 @@ const PRIVACY_POINTS = [
   "No End iT backup or sync service",
   "No app accounts or user registration",
   "Manual Full Backup works offline",
-];
-
-const SCREENSHOTS = [
-  {
-    src: "/assets/app/pocket_key_manager/Sreenshots/Keys.jpg",
-    alt: "Keys screen listing key profiles including Master Access and Standard Entry",
-    caption: "Key profiles",
-  },
-  {
-    src: "/assets/app/pocket_key_manager/Sreenshots/Key_Exceptions.jpg",
-    alt: "Key exceptions screen tracking lost and damaged keys with status filter tabs",
-    caption: "Key exceptions",
-  },
 ];
 
 // ── Icons ─────────────────────────────────────────────────────────────────────
@@ -568,11 +559,11 @@ function PKMPage() {
               See Pocket Key Manager in action
             </h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
-              Screens from an earlier development build. The interface may change before release.
+              Screenshots from an Android development build using fictional demo data.
             </p>
           </div>
           <div className="flex gap-4 overflow-x-auto pb-4 sm:gap-5">
-            {SCREENSHOTS.map(({ src, alt, caption }) => (
+            {pocketKeyManagerScreenshots.map(({ src, alt, caption }) => (
               <div key={src} className="w-[155px] shrink-0 sm:w-[185px]">
                 <button
                   type="button"
@@ -586,8 +577,7 @@ function PKMPage() {
                       alt={alt}
                       loading="lazy"
                       decoding="async"
-                      width={1080}
-                      height={2340}
+                      {...screenshotSize}
                       className="block w-full"
                     />
                   </div>
