@@ -53,7 +53,7 @@ export function AppScreenshotGallery({
                   <img
                     src={src}
                     alt={alt}
-                    className="block max-h-[min(75dvh,calc(100dvh_-_7rem))] w-auto object-contain"
+                    className="block max-h-[min(75dvh,calc(90dvh_-_6rem))] w-auto object-contain"
                   />
                 </div>
                 <Dialog.Title asChild>

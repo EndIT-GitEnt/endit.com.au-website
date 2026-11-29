@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { AriaAttributes, ComponentType } from "react";
 import { cn } from "../lib/utils";
 import { AppScreenshotGallery, type ScreenshotGallery } from "./AppScreenshotGallery";
 import { SiteFooter } from "./SiteFooter";
@@ -13,7 +13,7 @@ type AppOverviewPageProps = {
   description: string;
   privacyNotice: string;
   audiences: readonly (OverviewCard & {
-    Icon: ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
+    Icon: ComponentType<{ size?: number; "aria-hidden"?: AriaAttributes["aria-hidden"] }>;
   })[];
   features: { title: string; description?: string; cards: readonly OverviewCard[] };
   workflow: { title: string; description?: string; steps: readonly OverviewCard[] };
