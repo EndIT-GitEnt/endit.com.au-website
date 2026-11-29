@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppLegalPage, LegalSection, legalLinkClass } from "../../../components/AppLegalPage";
+import {
+  AppLegalPage,
+  LegalSection,
+  legalLinkClass,
+  legalProseClass,
+} from "../../../components/AppLegalPage";
 import { miniRentLedger } from "../../../lib/mini-rent-ledger";
 
 const title = "Terms of Use — Mini Rent Ledger — End iT";
@@ -29,9 +34,10 @@ function MiniRentLedgerTermsPage() {
     <AppLegalPage
       app={miniRentLedger}
       document="terms"
-      lastUpdated={{ dateTime: "2026-11-29", label: "29 November 2026" }}
+      lastUpdated={<time dateTime="2026-11-29">29 November 2026</time>}
+      showRelatedLinks
     >
-      <p>
+      <p className={legalProseClass}>
         These Terms of Use apply to Mini Rent Ledger, an app by End iT for small landlords and
         people who manage rental records on their behalf.
       </p>

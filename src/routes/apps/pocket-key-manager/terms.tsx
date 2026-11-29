@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppLegalPage, LegalSection, legalLinkClass } from "../../../components/AppLegalPage";
+import {
+  AppLegalPage,
+  LegalSection,
+  legalLinkClass,
+  legalListClass,
+} from "../../../components/AppLegalPage";
 
 export const Route = createFileRoute("/apps/pocket-key-manager/terms")({
   head: () => ({
@@ -57,7 +62,7 @@ function PKMTermsPage() {
     <AppLegalPage
       app={{ name: "Pocket Key Manager", href: "/apps/pocket-key-manager" }}
       document="terms"
-      lastUpdated={{ dateTime: "2026-11-29", label: "29 November 2026" }}
+      lastUpdated="29 November 2026"
     >
       <LegalSection title="1. Introduction">
         <p>
@@ -81,7 +86,7 @@ function PKMTermsPage() {
           physical keys in mining, industrial, workplace, and organisational environments.
         </p>
         <p>The app may be used to record and manage:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>physical key copies;</li>
           <li>key profiles and access patterns;</li>
           <li>locks and lock access;</li>
@@ -120,7 +125,7 @@ function PKMTermsPage() {
         <p>Pocket Key Manager is designed to operate offline and locally on the device.</p>
         <p>End iT does not operate a backend server for the app.</p>
         <p>End iT does not:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>host your app database;</li>
           <li>operate a cloud backup or sync service for the app;</li>
           <li>provide user accounts;</li>
@@ -143,7 +148,7 @@ function PKMTermsPage() {
           Manager.
         </p>
         <p>You are responsible for:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>the accuracy of records entered into the app;</li>
           <li>deciding what information may be recorded;</li>
           <li>ensuring users are authorised to enter or view information;</li>
@@ -170,7 +175,7 @@ function PKMTermsPage() {
           for controlling who can use the unlocked device.
         </p>
         <p>You and your organisation remain responsible for:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>physical key-control procedures;</li>
           <li>device management policies;</li>
           <li>staff authorisation checks;</li>
@@ -188,11 +193,13 @@ function PKMTermsPage() {
       </LegalSection>
 
       <LegalSection title="7. Manual backups and restores">
+        {/* Keep the original spacing around inline text. */}
+        {/* prettier-ignore */}
         <p>
-          Open <strong>More → Backup &amp; Restore</strong> and choose <strong>Full Backup</strong>{" "}
-          to save a copy of your key-management records. Choose <strong>Import from File</strong> to
-          select a compatible backup. You can do this with the phone's cloud backup setting turned
-          off.
+          Open <strong>More → Backup &amp; Restore</strong> and choose{" "}
+          <strong>Full Backup</strong> to save a copy of your key-management records. Choose{" "}
+          <strong>Import from File</strong> to select a compatible backup. You can do this with
+          the phone's cloud backup setting turned off.
         </p>
         <p>
           A Full Backup restore replaces the current key-management records. Review the preview
@@ -200,7 +207,7 @@ function PKMTermsPage() {
           you can cancel or explicitly choose to continue.
         </p>
         <p>Backup files may contain sensitive operational data, including information about:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>keys;</li>
           <li>locks;</li>
           <li>lock access;</li>
@@ -216,7 +223,7 @@ function PKMTermsPage() {
           <li>retired keys.</li>
         </ul>
         <p>You and your organisation are responsible for:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>deciding when backups are created;</li>
           <li>deciding where backups are stored;</li>
           <li>protecting backup files from unauthorised access;</li>
@@ -262,7 +269,7 @@ function PKMTermsPage() {
           remain the responsibility of the user and organisation.
         </p>
         <p>This includes decisions about:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>checking out keys;</li>
           <li>returning keys;</li>
           <li>approving bookings;</li>
@@ -286,7 +293,7 @@ function PKMTermsPage() {
 
       <LegalSection title="10. Acceptable use">
         <p>You must not use Pocket Key Manager to:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>break the law;</li>
           <li>record information you are not authorised to record;</li>
           <li>access information you are not authorised to access;</li>
@@ -469,7 +476,7 @@ function PKMTermsPage() {
           To the maximum extent permitted by law, End iT is not liable for loss, damage, cost, or
           expense arising from:
         </p>
-        <ul>
+        <ul className={legalListClass}>
           <li>incorrect data entered into the app;</li>
           <li>incomplete or outdated records;</li>
           <li>unauthorised access to a device;</li>
@@ -500,7 +507,7 @@ function PKMTermsPage() {
           To the extent permitted by law, you agree to protect End iT from claims, losses,
           liabilities, costs, and expenses arising from:
         </p>
-        <ul>
+        <ul className={legalListClass}>
           <li>your unlawful use of the app;</li>
           <li>unauthorised data entry;</li>
           <li>misuse of backup files;</li>

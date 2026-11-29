@@ -1,5 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppLegalPage, LegalSection, legalLinkClass } from "../../../components/AppLegalPage";
+import {
+  AppLegalPage,
+  LegalSection,
+  legalLinkClass,
+  legalListClass,
+} from "../../../components/AppLegalPage";
 
 export const Route = createFileRoute("/apps/pocket-key-manager/privacy")({
   head: () => ({
@@ -51,7 +56,7 @@ function PKMPrivacyPage() {
     <AppLegalPage
       app={{ name: "Pocket Key Manager", href: "/apps/pocket-key-manager" }}
       document="privacy"
-      lastUpdated={{ dateTime: "2026-11-29", label: "29 November 2026" }}
+      lastUpdated="29 November 2026"
     >
       <LegalSection title="1. Overview">
         <p>
@@ -59,7 +64,7 @@ function PKMPrivacyPage() {
           industrial, workplace, and organisational environments.
         </p>
         <p>The app helps users and organisations record and manage:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>physical key copies;</li>
           <li>key profiles and access patterns;</li>
           <li>locks and lock access;</li>
@@ -111,7 +116,7 @@ function PKMPrivacyPage() {
           Pocket Key Manager is designed to work offline and store app data locally on the device.
         </p>
         <p>End iT does not provide:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>cloud backup or sync;</li>
           <li>hosted databases;</li>
           <li>user accounts;</li>
@@ -135,7 +140,7 @@ function PKMPrivacyPage() {
           device.
         </p>
         <p>This may include:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>physical key copy records;</li>
           <li>key profile and access pattern records;</li>
           <li>lock records;</li>
@@ -164,7 +169,7 @@ function PKMPrivacyPage() {
 
       <LegalSection title="5. Data End iT does not collect from the app">
         <p>End iT does not collect or receive the following from Pocket Key Manager:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>app database contents;</li>
           <li>key holder names;</li>
           <li>employee or contractor records;</li>
@@ -227,11 +232,13 @@ function PKMPrivacyPage() {
       </LegalSection>
 
       <LegalSection title="8. Backup, export, import, and sharing">
+        {/* Keep the original spacing around inline text. */}
+        {/* prettier-ignore */}
         <p>
-          In <strong>More → Backup &amp; Restore</strong>, choose <strong>Full Backup</strong> to
-          export your key-management records to a location you choose. Use{" "}
-          <strong>Import from File</strong> to select a compatible backup file. These manual actions
-          are available independently of the phone's backup setting.
+          In <strong>More → Backup &amp; Restore</strong>, choose <strong>Full Backup</strong>{" "}
+          to export your key-management records to a location you choose. Use{" "}
+          <strong>Import from File</strong> to select a compatible backup file. These manual
+          actions are available independently of the phone's backup setting.
         </p>
         <p>
           A Full Backup restore replaces the current key-management records. The app previews the
@@ -240,7 +247,7 @@ function PKMPrivacyPage() {
           continue.
         </p>
         <p>Exported backup files may contain sensitive operational data, including:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>key records;</li>
           <li>lock records;</li>
           <li>lock access records;</li>
@@ -294,7 +301,7 @@ function PKMPrivacyPage() {
           For the first public release, Pocket Key Manager plans to allow eligible app data to be
           included in the phone's cloud backup when you enable that service in your device settings.
         </p>
-        <ul>
+        <ul className={legalListClass}>
           <li>
             <strong>Android 12 and later.</strong> The live Pocket Key Manager database and app
             preferences can be included in Android cloud backup.
@@ -337,7 +344,7 @@ function PKMPrivacyPage() {
           provide.
         </p>
         <p>This may include:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>the user's email address;</li>
           <li>the contents of the support message;</li>
           <li>screenshots;</li>
@@ -380,7 +387,7 @@ function PKMPrivacyPage() {
           Because Pocket Key Manager stores operational data locally, users and organisations can
           usually delete app data by:
         </p>
-        <ul>
+        <ul className={legalListClass}>
           <li>deleting records inside the app where available;</li>
           <li>using Reset App in Settings to erase the local app data;</li>
           <li>deleting exported backup files;</li>
@@ -411,7 +418,7 @@ function PKMPrivacyPage() {
           guaranteed to be completely secure.
         </p>
         <p>Users and organisations should apply appropriate safeguards, including:</p>
-        <ul>
+        <ul className={legalListClass}>
           <li>strong device passcodes;</li>
           <li>device encryption where available;</li>
           <li>operating system updates;</li>
@@ -431,7 +438,7 @@ function PKMPrivacyPage() {
           Where Pocket Key Manager is used in a workplace or organisational environment, the
           organisation is responsible for:
         </p>
-        <ul>
+        <ul className={legalListClass}>
           <li>deciding what data may be entered into the app;</li>
           <li>informing staff, contractors, visitors, or other relevant people where required;</li>
           <li>obtaining any required consents or authorisations;</li>

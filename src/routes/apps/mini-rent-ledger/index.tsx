@@ -113,7 +113,7 @@ function MiniRentLedgerPage() {
     <AppOverviewPage
       name={miniRentLedger.name}
       appPath={miniRentLedger.href}
-      brand={{ wordmark: miniRentLedger.wordmark }}
+      icon={miniRentLedger.icon}
       description={miniRentLedger.description}
       privacyNotice="Works offline and stores your working ledger on your device. Eligible device backups may include a copy of the ledger."
       audiences={audiences}
@@ -130,8 +130,9 @@ function MiniRentLedgerPage() {
       }}
       availability={{
         title: "Coming soon on Android and iOS",
-        status: "Coming soon",
+        status: "coming soon",
       }}
+      includeAllAppsLink
     />
   );
 }

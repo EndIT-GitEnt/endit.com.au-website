@@ -51,19 +51,22 @@ function PKMSupportPage() {
           label: "App version",
           detail: (
             <>
-              {" — shown under "}
-              <strong>More → About &amp; Legal</strong> or in Support Diagnostics
+              {" — shown under"} <strong>More → About &amp; Legal</strong> or in Support Diagnostics
             </>
           ),
         },
         {
           label: "Device type and operating system version",
-          detail:
-            " — for example: Samsung Galaxy S23 running Android 14, or iPhone 14 running iOS 17",
+          detail: (
+            <>
+              {" "}
+              {"— for example: Samsung Galaxy S23 running Android 14, or iPhone 14 running iOS 17"}
+            </>
+          ),
         },
         {
           label: "A clear description of the issue",
-          detail: " — what you expected to happen, and what actually happened",
+          detail: <> {"— what you expected to happen, and what actually happened"}</>,
         },
         {
           label: "Steps to reproduce the problem",
@@ -76,18 +79,21 @@ function PKMSupportPage() {
       ]}
       diagnostics={
         <>
-          To share an optional report, open <strong>More → Support Diagnostics</strong>. The report
-          is generated on your device and can include app and operating system details, record
-          counts and technical references for integrity findings. Review it before choosing{" "}
+          To share an optional report, open <strong>More → Support Diagnostics</strong>
+          {". The report is generated on your device and can include app and operating system " +
+            "details, record counts and technical references for integrity findings. Review it before choosing "}
           <strong>Copy diagnostics</strong> and pasting it into your email.
         </>
       }
       privacyNote={
         <>
           <p>
-            Please <strong>do not send backup files or sensitive operational data</strong> from the
-            app in your support email unless you are authorised to do so and have assessed the
-            sensitivity of the information.
+            Please{" "}
+            <strong className="text-[#f5f5f5]">
+              do not send backup files or sensitive operational data
+            </strong>{" "}
+            from the app in your support email unless you are authorised to do so and have assessed
+            the sensitivity of the information.
           </p>
           <p>
             Backup files may contain sensitive information about your key holders, keys, locks,
@@ -117,7 +123,7 @@ function PKMSupportPage() {
                 you can reach if you lose or replace your device. A local file location works
                 offline, even with phone backup turned off.
               </p>
-              <p>
+              <p className="mt-3">
                 To restore, select <strong>Import from File</strong>, choose a compatible file and
                 review the preview before confirming. A Full Backup restore replaces the current
                 key-management data on the device. Supported older Keys &amp; Locks files can be
@@ -136,7 +142,7 @@ function PKMSupportPage() {
                 your phone settings. Your phone's backup service controls the account, timing and
                 recovery. Recovery depends on a usable backup from that service.
               </p>
-              <p>
+              <p className="mt-3">
                 Use a manual Full Backup on Android 7–11 or when phone backup is unavailable. Direct
                 Android device transfer and transfer between Android and iOS are outside this
                 phone-managed backup policy.
