@@ -100,7 +100,7 @@ const steps = [
 
 const privacyPoints = [
   "Works offline",
-  "Rental information stays on your device",
+  "Eligible device backups may include the ledger",
   "No End iT backend or app accounts",
   "No app-managed cloud sync or advertising",
   "Manual backup files are controlled by you",
@@ -141,7 +141,8 @@ function MiniRentLedgerPage() {
               {miniRentLedger.description}
             </p>
             <p className="mx-auto mt-8 max-w-xl rounded border border-[#fbbf24]/25 bg-[#fbbf24]/5 px-6 py-4 text-sm font-medium text-[#fbbf24]">
-              Works offline, with rental information stored on your device.
+              Works offline and stores your working ledger on your device. Eligible device backups
+              may include a copy of the ledger.
             </p>
             <ul
               aria-label="Platform availability"
@@ -228,10 +229,13 @@ function MiniRentLedgerPage() {
         >
           <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:items-start">
             <div>
-              <SectionHeading label="Privacy-first" title="Rental records stay on your device" />
+              <SectionHeading label="Privacy-first" title="Local records and backup options" />
               <p className="max-w-xl text-base leading-relaxed text-[#f5f5f5]/75">
-                Mini Rent Ledger stores rental information locally. End iT does not collect or
-                access your ledger. You choose where to save any backup files you create.
+                Your device’s backup service may include rental and contact information, depending
+                on your settings and the provider’s limits. You choose where to save manual backup
+                files. End iT does not receive your device backups or keep a server copy for
+                recovery. A separate automatic cloud backup feature in the app is still in
+                development.
               </p>
               <Link
                 to="/apps/mini-rent-ledger/privacy"

@@ -22,7 +22,7 @@ export function MiniRentLedgerLegalPage({ title, related, children }: LegalPageP
           <h1 className="text-4xl font-black tracking-tight">{title}</h1>
           <p className="mt-3 text-base text-[#f5f5f5]/75">Mini Rent Ledger</p>
           <p className="mt-3 text-sm text-[#f5f5f5]/65">
-            Last updated <time dateTime="2026-11-28">28 November 2026</time>
+            Last updated <time dateTime="2026-11-29">29 November 2026</time>
           </p>
           <address className="mt-3 space-y-1 text-sm leading-relaxed text-[#f5f5f5]/65 not-italic">
             <p>End iT · ABN 62 445 871 758</p>

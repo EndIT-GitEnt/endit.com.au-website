@@ -88,34 +88,44 @@ function MiniRentLedgerTermsPage() {
       </LegalSection>
       <LegalSection title="5. Local records and device access">
         <p>
-          Your ledger is held on the device you use. Mini Rent Ledger has no End iT account or
+          Your working ledger is stored on your device. Mini Rent Ledger has no End iT account or
           server sync. If someone else can use your device and open the app, they may be able to see
           the ledger. Use your device’s security controls and limit access to authorised people.
         </p>
-        <p>End iT does not keep a server copy of your ledger for recovery.</p>
+        <p>
+          Eligible device backups may include the ledger, depending on your device settings and the
+          provider’s limits. End iT does not receive those backups or keep a server copy for
+          recovery.
+        </p>
       </LegalSection>
       <LegalSection title="6. Making and protecting backup copies">
         <p>
-          In Settings you can create a backup file and choose where to save it. If you need to keep
-          your records, store a usable backup somewhere you can access if the device is lost or
-          replaced. A backup file contains readable rental and contact information. Keep it secure
-          and share it only with authorised recipients.
+          In Settings you can create a <code>.mrlbackup</code> file and choose where to save it,
+          including a local file location for offline use. If you need to keep your records, store a
+          usable backup somewhere you can access if the device is lost or replaced. The file
+          contains readable rental and contact information. Keep it secure and share it only with
+          authorised recipients.
         </p>
         <p>
-          A backup is a copy of the ledger as it was when you created the file. A later backup is
-          needed to capture changes made after you created that file.
+          A manual backup file is a copy of the ledger as it was when you created it. Create a new
+          file to capture later changes.
         </p>
       </LegalSection>
       <LegalSection title="7. Replacing a ledger from backup">
         <p>
-          You can select a compatible backup file in Settings or during setup. Review the preview
-          and make sure you selected the intended file for the receiving device. Restoring replaces
-          the whole ledger. If there are existing records, the app asks you to save a safety copy
-          and confirm the replacement.
+          You can select a compatible backup file in Settings or during setup. The app validates the
+          file and shows a preview. Check that you selected the intended file. Restoring replaces
+          the whole ledger. If there are existing records, the app requires a safety copy and your
+          confirmation before replacing them.
         </p>
         <p>
-          Keep the safety copy if you might need the previous records. Availability of a backup
-          depends on where you stored it and whether you can still access the file.
+          Keep the safety copy if you might need the previous records. Availability of a manual
+          backup depends on where you stored it and whether you can still access the file.
+        </p>
+        <p>
+          For device backups, use the operating system’s recovery flow. The operating system may
+          restore the ledger before the app opens. End iT cannot retrieve or recover your backups
+          for you.
         </p>
       </LegalSection>
       <LegalSection title="8. Record changes and history">
@@ -143,6 +153,10 @@ function MiniRentLedgerTermsPage() {
           backup, that service’s own terms apply to its handling of the file. The receiving app,
           provider or recipient may retain its own copy. Check access to the destination before
           sending it rental or contact records.
+        </p>
+        <p>
+          Your device’s backup provider controls the handling and availability of device backups
+          under its own settings, limits and terms.
         </p>
       </LegalSection>
       <LegalSection title="11. Privacy and support">
