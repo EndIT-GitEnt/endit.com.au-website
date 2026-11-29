@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { miniRentLedger } from "../lib/mini-rent-ledger";
+import { pocketKeyManagerScreenshots, screenshotSize } from "../lib/pocket-key-manager-screenshots";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 
@@ -147,16 +148,7 @@ const featuredApps = [
     icon: "/assets/app/pocket_key_manager/web/icon-192.png",
     description: "Offline physical key management for properties, workplaces and organisations.",
     release: { status: "In development", availability: "Planned for Android and iOS." },
-    screenshots: [
-      {
-        src: "/assets/app/pocket_key_manager/Sreenshots/Keys.jpg",
-        alt: "Pocket Key Manager development preview showing key profiles",
-      },
-      {
-        src: "/assets/app/pocket_key_manager/Sreenshots/Key_Exceptions.jpg",
-        alt: "Pocket Key Manager development preview showing key exceptions",
-      },
-    ],
+    screenshots: pocketKeyManagerScreenshots.slice(0, 2),
   },
   {
     ...miniRentLedger,
@@ -322,8 +314,7 @@ function HomePage() {
                             alt={alt}
                             loading="lazy"
                             decoding="async"
-                            width={1080}
-                            height={2340}
+                            {...screenshotSize}
                             className="block w-full"
                           />
                         </div>
