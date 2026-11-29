@@ -3,7 +3,8 @@ import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 
 const title = "Support — Mini Rent Ledger — End iT";
-const description = "Get help with Mini Rent Ledger, including manual backups and data recovery.";
+const description =
+  "Get help with Mini Rent Ledger, including device backups, manual backup files and data recovery.";
 const canonicalUrl = "https://endit.com.au/apps/mini-rent-ledger/support";
 const supportEmail = "support@endit.com.au";
 const supportAddress = `mailto:${supportEmail}`;
@@ -120,16 +121,41 @@ function MiniRentLedgerSupportPage() {
             <h2 className="mb-4 text-xl font-bold text-[#f5f5f5]">Data Recovery</h2>
             <div className="space-y-4 text-sm leading-relaxed text-[#f5f5f5]/70">
               <p>
-                Mini Rent Ledger works offline and stores the ledger on your device. End iT cannot
-                remotely access or recover it. Keep manual backups in a secure location you can
-                reach if you lose or replace your device.
+                Mini Rent Ledger works offline and stores your working ledger on your device. End iT
+                does not receive device backups and cannot recover your ledger. Keep manual backups
+                in a secure location you can reach if you lose or replace your device.
               </p>
+              <div>
+                <h3 className="mb-2 text-sm font-bold text-[#f5f5f5]">
+                  Can my device back up or transfer the ledger?
+                </h3>
+                <p>
+                  Eligible device backups may include rental and contact information. Check your
+                  device’s backup settings and provider limits. The{" "}
+                  <a href="/apps/mini-rent-ledger/privacy" className={supportLinkClass}>
+                    Privacy Policy
+                  </a>{" "}
+                  explains which Android and iOS backup and transfer options can include the ledger.
+                  A separate automatic cloud backup feature in the app is still in development.
+                </p>
+              </div>
+              <div>
+                <h3 className="mb-2 text-sm font-bold text-[#f5f5f5]">
+                  How does recovery from a device backup work?
+                </h3>
+                <p>
+                  Use your operating system’s device setup or recovery flow and follow the backup
+                  provider’s steps. The operating system can restore the ledger before you open Mini
+                  Rent Ledger.
+                </p>
+              </div>
               <div>
                 <h3 className="mb-2 text-sm font-bold text-[#f5f5f5]">How do I create a backup?</h3>
                 <p>
                   Open <strong>More → Settings → Ledger backup</strong> and choose{" "}
-                  <strong>Create backup</strong>. Choose where to save the <code>.mrlbackup</code>{" "}
-                  file. Choose a local file location to work offline.
+                  <strong>Create backup</strong>. The <code>.mrlbackup</code> file contains readable
+                  rental and contact information. Choose where to save it, including a local file
+                  location if you’re working offline.
                 </p>
               </div>
               <div>
@@ -137,10 +163,10 @@ function MiniRentLedgerSupportPage() {
                   How do I restore a backup?
                 </h3>
                 <p>
-                  Choose <strong>Restore backup</strong> in Settings or during setup, select a
-                  compatible file, and review the preview. Restoring replaces the full ledger. If
-                  the device already has a ledger, save the safety copy when prompted before
-                  confirming the replacement.
+                  Choose <strong>Restore backup</strong> in Ledger backup or during setup and select
+                  a compatible file. The app validates it and shows a preview for you to review.
+                  Restoring replaces the whole ledger. If records already exist, the app requires
+                  you to save a safety copy and confirm before replacing them.
                 </p>
               </div>
             </div>

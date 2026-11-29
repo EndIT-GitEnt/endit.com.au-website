@@ -52,7 +52,8 @@ function MiniRentLedgerPrivacyPage() {
         <p>
           Your ledger is saved in the app’s local database on the device you use. You can enter,
           view and update rental records without an internet connection or an End iT account. End iT
-          does not receive or access the ledger through normal use of the app.
+          does not receive or access the ledger through normal use of the app. Eligible device
+          backups may include a copy, as described in section 7.
         </p>
         <p>
           The app has no End iT server sync, advertising or analytics. The app does not
@@ -114,21 +115,36 @@ function MiniRentLedgerPrivacyPage() {
           already exists, the app asks you to save a safety copy and confirm the replacement.
         </p>
         <p>
-          End iT does not operate an automatic cloud backup service for Mini Rent Ledger. End iT has
-          no server copy it can use to restore records from a lost, reset or replaced device.
+          The operating system may restore a ledger from a device backup before the app opens.
+          Follow your device’s recovery process for that type of restore. End iT has no server copy
+          it can use to restore records from a lost, reset or replaced device.
         </p>
       </LegalSection>
       <LegalSection title="7. Operating-system backup and transfer">
         <p>
-          Android is configured to disable system backup for the app and, on Android 12 and later,
-          apply exclusion rules for cloud backup and device transfer. On iOS, the app requests
-          exclusion of the private directory containing the live ledger from operating-system backup
-          on launch. The platform controls how it handles that request.
+          Your device’s backup or transfer service may include the ledger, including rental and
+          contact information. Eligibility depends on your device settings, operating system and the
+          backup provider’s limits.
         </p>
+        <ul className="list-disc space-y-2 pl-6">
+          <li>
+            <strong>Android 12 and later.</strong> Eligible system cloud backups may include the
+            ledger. The app retains its exclusion rules for direct device-to-device transfer.
+          </li>
+          <li>
+            <strong>Android 7–11.</strong> The system uses shared backup and transfer rules.
+            Eligible system backups and transfers may include the ledger.
+          </li>
+          <li>
+            <strong>iOS.</strong> iCloud Backup, computer backups and Quick Start may include the
+            ledger. If you upgrade from a version that excluded the ledger, open the updated app
+            once to clear that exclusion.
+          </li>
+        </ul>
         <p>
-          On an iOS upgrade, the app first requests the exclusion when the updated app launches.
-          Older backups may still exist. Copies you save or transfer yourself are separate from the
-          live ledger and follow the rules of their destination.
+          The operating system and backup provider control when a device backup runs, how long a
+          copy is kept and whether it can be restored. End iT does not receive these backups. A
+          separate automatic cloud backup feature in the app is still in development.
         </p>
       </LegalSection>
       <LegalSection title="8. Information sent to End iT for support">
@@ -163,9 +179,10 @@ function MiniRentLedgerPrivacyPage() {
           history.
         </p>
         <p>
-          A backup reflects the ledger at the time the file was created. Changes on the device do
-          not update or delete files already saved elsewhere. You control those files and who can
-          access them.
+          A manual backup file reflects the ledger at the time the file was created. Changes on the
+          device do not update or delete files already saved elsewhere. You control those files and
+          who can access them. Manage copies held by your device backup provider using its backup
+          settings and controls.
         </p>
       </LegalSection>
       <LegalSection title="11. Access, correction and privacy concerns">

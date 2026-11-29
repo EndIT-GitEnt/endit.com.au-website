@@ -39,6 +39,7 @@ curl --fail --silent --show-error --max-time 5 "$origin/apps" -o "$temp_dir/apps
 test "$(grep -Fo "href=\"$mrl_route\"" "$temp_dir/apps.html" | wc -l)" -ge 2
 curl --fail --silent --show-error --max-time 5 "$origin$mrl_route" -o "$temp_dir/mrl.html"
 grep -Fq 'Coming soon on Android and iOS' "$temp_dir/mrl.html"
+grep -Fq 'Eligible device backups may include the ledger' "$temp_dir/mrl.html"
 grep -Fq 'href="#privacy-overview"' "$temp_dir/mrl.html"
 grep -Fq 'id="privacy-overview"' "$temp_dir/mrl.html"
 test "$(grep -Fo "href=\"$mrl_support_route\"" "$temp_dir/mrl.html" | wc -l)" -ge 2
@@ -54,6 +55,8 @@ grep -Fq 'How to Get Support</h2>' "$temp_dir/mrl-support.html"
 grep -Fq 'What to Include in Your Support Request</h2>' "$temp_dir/mrl-support.html"
 grep -Fq 'Privacy Note — Backup Files and Sensitive Data</h2>' "$temp_dir/mrl-support.html"
 grep -Fq 'Data Recovery</h2>' "$temp_dir/mrl-support.html"
+grep -Fq 'How does recovery from a device backup work?</h3>' "$temp_dir/mrl-support.html"
+grep -Fq 'More → Settings → Ledger backup</strong>' "$temp_dir/mrl-support.html"
 grep -Fq 'Copy diagnostics</strong>' "$temp_dir/mrl-support.html"
 grep -Fq 'Restore backup</strong>' "$temp_dir/mrl-support.html"
 test "$(grep -Fo "href=\"$mrl_route/privacy\"" "$temp_dir/mrl-support.html" | wc -l)" -ge 2
@@ -73,6 +76,10 @@ for document in privacy terms; do
     fi
 done
 
+grep -Fq 'Android 12 and later.</strong>' "$temp_dir/mrl-privacy.html"
+grep -Fq 'Android 7–11.</strong>' "$temp_dir/mrl-privacy.html"
+grep -Fq 'iCloud Backup, computer backups and Quick Start' "$temp_dir/mrl-privacy.html"
+grep -Fq 'Eligible device backups may include the ledger' "$temp_dir/mrl-terms.html"
 test "$(grep -Fo "href=\"$mrl_route/privacy\"" "$temp_dir/mrl-terms.html" | wc -l)" -ge 2
 
 for asset in mrl-icon-192.png mrl-wordmark-on-dark.svg mrl-social-share-1200x630.jpg; do
