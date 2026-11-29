@@ -232,11 +232,13 @@ function PKMPrivacyPage() {
       </LegalSection>
 
       <LegalSection title="8. Backup, export, import, and sharing">
+        {/* Keep the original spacing around inline text. */}
+        {/* prettier-ignore */}
         <p>
-          In <strong>More → Backup &amp; Restore</strong>, choose <strong>Full Backup</strong> to
-          export your key-management records to a location you choose. Use{" "}
-          <strong>Import from File</strong> to select a compatible backup file. These manual actions
-          are available independently of the phone's backup setting.
+          In <strong>More → Backup &amp; Restore</strong>, choose <strong>Full Backup</strong>{" "}
+          to export your key-management records to a location you choose. Use{" "}
+          <strong>Import from File</strong> to select a compatible backup file. These manual
+          actions are available independently of the phone's backup setting.
         </p>
         <p>
           A Full Backup restore replaces the current key-management records. The app previews the

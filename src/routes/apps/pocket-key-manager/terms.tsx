@@ -193,11 +193,13 @@ function PKMTermsPage() {
       </LegalSection>
 
       <LegalSection title="7. Manual backups and restores">
+        {/* Keep the original spacing around inline text. */}
+        {/* prettier-ignore */}
         <p>
-          Open <strong>More → Backup &amp; Restore</strong> and choose <strong>Full Backup</strong>{" "}
-          to save a copy of your key-management records. Choose <strong>Import from File</strong> to
-          select a compatible backup. You can do this with the phone's cloud backup setting turned
-          off.
+          Open <strong>More → Backup &amp; Restore</strong> and choose{" "}
+          <strong>Full Backup</strong> to save a copy of your key-management records. Choose{" "}
+          <strong>Import from File</strong> to select a compatible backup. You can do this with
+          the phone's cloud backup setting turned off.
         </p>
         <p>
           A Full Backup restore replaces the current key-management records. Review the preview

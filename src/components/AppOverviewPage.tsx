@@ -126,7 +126,7 @@ export function AppOverviewPage({
             <p className="mx-auto mt-5 max-w-xl text-xl leading-relaxed text-[#f5f5f5]/70">
               {description}
             </p>
-            <p className="mt-3 text-base text-[#f5f5f5]/60">{availability.title}.</p>
+            <p className="mt-3 text-base text-[#f5f5f5]/60">{`${availability.title}.`}</p>
 
             <div className="mx-auto mt-8 max-w-xl rounded border border-[#fbbf24]/20 bg-[#fbbf24]/5 px-6 py-4 text-sm font-medium text-[#fbbf24]/80">
               {privacyNotice}
@@ -162,7 +162,7 @@ export function AppOverviewPage({
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
                 Built for
               </p>
-              <h2 className="text-2xl font-black tracking-tight sm:text-3xl">Who uses {name}</h2>
+              <h2 className="text-2xl font-black tracking-tight sm:text-3xl">{`Who uses ${name}`}</h2>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {audiences.map(({ title, description, Icon }) => (
@@ -248,7 +248,7 @@ export function AppOverviewPage({
                   In action
                 </p>
                 <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-                  See {name} in action
+                  {`See ${name} in action`}
                 </h2>
                 <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
                   {gallery.description}
@@ -284,7 +284,7 @@ export function AppOverviewPage({
                     href={`${appPath}/privacy`}
                     className="inline-flex items-center gap-2 rounded border border-[#2a2a2a] px-5 py-2.5 text-sm font-semibold text-[#f5f5f5]/60 transition-colors hover:border-[#fbbf24]/40 hover:text-[#fbbf24]"
                   >
-                    {privacy.linkLabel} →
+                    {`${privacy.linkLabel} →`}
                   </a>
                 </div>
               </div>
@@ -357,7 +357,7 @@ export function AppOverviewPage({
                   href={href}
                   className="rounded border border-[#1e1e1e] bg-[#111] px-5 py-3 text-sm text-[#f5f5f5]/60 transition-colors hover:border-[#fbbf24]/40 hover:text-[#fbbf24]"
                 >
-                  {label} →
+                  {`${label} →`}
                 </a>
               ))}
             </nav>

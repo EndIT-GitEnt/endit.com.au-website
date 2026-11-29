@@ -51,19 +51,22 @@ function PKMSupportPage() {
           label: "App version",
           detail: (
             <>
-              {" — shown under "}
-              <strong>More → About &amp; Legal</strong> or in Support Diagnostics
+              {" — shown under"} <strong>More → About &amp; Legal</strong> or in Support Diagnostics
             </>
           ),
         },
         {
           label: "Device type and operating system version",
-          detail:
-            " — for example: Samsung Galaxy S23 running Android 14, or iPhone 14 running iOS 17",
+          detail: (
+            <>
+              {" "}
+              {"— for example: Samsung Galaxy S23 running Android 14, or iPhone 14 running iOS 17"}
+            </>
+          ),
         },
         {
           label: "A clear description of the issue",
-          detail: " — what you expected to happen, and what actually happened",
+          detail: <> {"— what you expected to happen, and what actually happened"}</>,
         },
         {
           label: "Steps to reproduce the problem",
@@ -76,9 +79,9 @@ function PKMSupportPage() {
       ]}
       diagnostics={
         <>
-          To share an optional report, open <strong>More → Support Diagnostics</strong>. The report
-          is generated on your device and can include app and operating system details, record
-          counts and technical references for integrity findings. Review it before choosing{" "}
+          To share an optional report, open <strong>More → Support Diagnostics</strong>
+          {". The report is generated on your device and can include app and operating system " +
+            "details, record counts and technical references for integrity findings. Review it before choosing "}
           <strong>Copy diagnostics</strong> and pasting it into your email.
         </>
       }
