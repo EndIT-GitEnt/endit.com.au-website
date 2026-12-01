@@ -78,7 +78,8 @@ function MiniRentLedgerSupportPage() {
             <a href="/apps/mini-rent-ledger/privacy" className={supportLinkClass}>
               Privacy Policy
             </a>{" "}
-            for how End iT handles information you choose to share.
+            for how long we keep support information. Email support if you want us to delete
+            information you sent sooner.
           </p>
         </>
       }

@@ -163,6 +163,12 @@ function MiniRentLedgerPrivacyPage() {
           remove tenant details, addresses and payment information. If you need help understanding
           what a backup contains, contact us without attaching the file.
         </p>
+        <p>
+          We keep support emails, attachments and any diagnostics you send for up to 12 months after
+          we close your request. We delete sensitive ledger files and screenshots as soon as we no
+          longer need them. If a legal obligation, active dispute or security investigation requires
+          us to keep information longer, we keep only what we need for that purpose.
+        </p>
       </LegalSection>
       <LegalSection title="9. Support Diagnostics">
         <p>
@@ -201,9 +207,9 @@ function MiniRentLedgerPrivacyPage() {
           <a className={legalLinkClass} href="mailto:support@endit.com.au">
             support@endit.com.au
           </a>{" "}
-          to request access to or correction of information End iT holds about you, or to raise a
-          privacy concern. Explain what you are asking about so we can review your request and
-          respond using the contact details you provide.
+          to request access to or correction of information End iT holds about you, ask us to delete
+          support information sooner, or raise a privacy concern. Explain what you are asking about
+          so we can review your request and respond using the contact details you provide.
         </p>
         <p>
           If the matter remains unresolved and the Office of the Australian Information Commissioner
