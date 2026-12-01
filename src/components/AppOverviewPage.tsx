@@ -1,4 +1,4 @@
-import type { AriaAttributes, ComponentType } from "react";
+import type { AriaAttributes, ComponentType, ReactNode } from "react";
 import { cn } from "../lib/utils";
 import { AppScreenshotGallery, type ScreenshotGallery } from "./AppScreenshotGallery";
 import { SiteFooter } from "./SiteFooter";
@@ -18,6 +18,7 @@ type AppOverviewPageProps = {
   features: { title: string; description?: string; cards: readonly OverviewCard[] };
   workflow: { title: string; description?: string; steps: readonly OverviewCard[] };
   gallery?: ScreenshotGallery;
+  demoVideo?: ReactNode;
   privacy: {
     title: string;
     paragraphs: readonly string[];
@@ -73,10 +74,12 @@ export function AppOverviewPage({
   features,
   workflow,
   gallery,
+  demoVideo,
   privacy,
   availability,
   includeAllAppsLink,
 }: AppOverviewPageProps) {
+  const hasGallery = gallery && gallery.screenshots.length > 0;
   const informationLinks = [
     ...(privacy.anchor ? [{ href: `#${privacy.anchor}`, label: "Privacy overview" }] : []),
     { href: `${appPath}/privacy`, label: "Privacy Policy" },
@@ -224,21 +227,28 @@ export function AppOverviewPage({
           </div>
         </section>
 
-        {gallery && gallery.screenshots.length > 0 && (
+        {(hasGallery || demoVideo) && (
           <section className="border-b border-[#1a1a1a] px-6 py-20">
             <div className="mx-auto max-w-6xl">
               <div className="mb-10">
-                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
-                  In action
-                </p>
+                {hasGallery && (
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
+                    In action
+                  </p>
+                )}
                 <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
                   {`See ${name} in action`}
                 </h2>
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
-                  {gallery.description}
-                </p>
+                {hasGallery && (
+                  <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
+                    {gallery.description}
+                  </p>
+                )}
               </div>
-              <AppScreenshotGallery screenshots={gallery.screenshots} size={gallery.size} />
+              {hasGallery && (
+                <AppScreenshotGallery screenshots={gallery.screenshots} size={gallery.size} />
+              )}
+              {demoVideo}
             </div>
           </section>
         )}

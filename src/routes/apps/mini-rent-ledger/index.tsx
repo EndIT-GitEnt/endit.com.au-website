@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, House, KeyRound } from "lucide-react";
+import { Building2, House, KeyRound, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { AppOverviewPage } from "../../../components/AppOverviewPage";
 import { miniRentLedger } from "../../../lib/mini-rent-ledger";
 
@@ -7,6 +8,7 @@ const title = `${miniRentLedger.name} — End iT`;
 const canonicalUrl = `https://endit.com.au${miniRentLedger.href}`;
 const sharingImage = `https://endit.com.au${miniRentLedger.sharingImage}`;
 const sharingImageAlt = "Mini Rent Ledger branding with a silver house and orange ledger on navy";
+const previewVideoId = "wsINtW__nAo";
 
 export const Route = createFileRoute("/apps/mini-rent-ledger/")({
   head: () => ({
@@ -120,6 +122,7 @@ function MiniRentLedgerPage() {
       audiences={audiences}
       features={{ title: "Rent, bonds and expenses in one ledger", cards: features }}
       workflow={{ title: "From setting up a tenancy to tracking rent", steps }}
+      demoVideo={<MiniRentLedgerVideo />}
       privacy={{
         title: "Local records and backup options",
         paragraphs: [
@@ -135,5 +138,60 @@ function MiniRentLedgerPage() {
       }}
       includeAllAppsLink
     />
+  );
+}
+
+function MiniRentLedgerVideo() {
+  const [showPlayer, setShowPlayer] = useState(false);
+  const playerRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    if (showPlayer) playerRef.current?.focus();
+  }, [showPlayer]);
+
+  return (
+    <div className="max-w-3xl">
+      <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-lg border border-[#2a2a2a] bg-[#081929]">
+        {showPlayer ? (
+          <iframe
+            ref={playerRef}
+            src={`https://www.youtube-nocookie.com/embed/${previewVideoId}?autoplay=1&playsinline=1`}
+            title="Mini Rent Ledger Android preview"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+            className="absolute inset-0 size-full border-0"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setShowPlayer(true)}
+            className="group absolute inset-0 flex size-full cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#fbbf24]"
+          >
+            <img
+              src={miniRentLedger.sharingImage}
+              alt=""
+              width={1200}
+              height={630}
+              loading="lazy"
+              className="absolute inset-0 size-full object-contain opacity-70"
+            />
+            <span className="relative inline-flex items-center gap-2 rounded-full bg-[#fbbf24] px-4 py-2.5 text-sm font-bold text-[#0a0a0a] transition-colors group-hover:bg-[#fcd34d]">
+              <Play size={16} aria-hidden="true" />
+              Play preview
+            </span>
+          </button>
+        )}
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <p className="text-[#f5f5f5]/60">30-second Android preview</p>
+        <a
+          href={`https://www.youtube.com/watch?v=${previewVideoId}`}
+          className="font-semibold text-[#fbbf24] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbbf24]"
+        >
+          Watch on YouTube
+        </a>
+      </div>
+    </div>
   );
 }

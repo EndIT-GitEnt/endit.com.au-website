@@ -39,6 +39,12 @@ curl --fail --silent --show-error --max-time 5 "$origin/apps" -o "$temp_dir/apps
 test "$(grep -Fo "href=\"$mrl_route\"" "$temp_dir/apps.html" | wc -l)" -ge 2
 curl --fail --silent --show-error --max-time 5 "$origin$mrl_route" -o "$temp_dir/mrl.html"
 grep -Fq 'Coming soon on Android and iOS' "$temp_dir/mrl.html"
+grep -Fq 'See Mini Rent Ledger in action' "$temp_dir/mrl.html"
+grep -Fq 'href="https://www.youtube.com/watch?v=wsINtW__nAo"' "$temp_dir/mrl.html"
+if grep -Fq 'src="https://www.youtube-nocookie.com/embed/' "$temp_dir/mrl.html"; then
+    printf 'The Mini Rent Ledger video loads before playback is requested.\n' >&2
+    exit 1
+fi
 grep -Fq 'Eligible device backups may include the ledger' "$temp_dir/mrl.html"
 grep -Fq 'href="#privacy-overview"' "$temp_dir/mrl.html"
 grep -Fq 'id="privacy-overview"' "$temp_dir/mrl.html"
