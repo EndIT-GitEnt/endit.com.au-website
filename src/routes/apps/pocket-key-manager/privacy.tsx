@@ -56,7 +56,7 @@ function PKMPrivacyPage() {
     <AppLegalPage
       app={{ name: "Pocket Key Manager", href: "/apps/pocket-key-manager" }}
       document="privacy"
-      lastUpdated="29 November 2026"
+      lastUpdated="1 December 2026"
     >
       <LegalSection title="1. Overview">
         <p>
@@ -296,7 +296,7 @@ function PKMPrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="10. Phone-managed cloud backup and third-party services">
+      <LegalSection title="10. Cloud backup and third-party services">
         <p>
           For the first public release, Pocket Key Manager plans to allow eligible app data to be
           included in the phone's cloud backup when you enable that service in your device settings.
@@ -307,8 +307,8 @@ function PKMPrivacyPage() {
             preferences can be included in Android cloud backup.
           </li>
           <li>
-            <strong>Android 7 to 11.</strong> Use a manual Full Backup file for Pocket Key Manager
-            recovery.
+            <strong>Android 7 to 11.</strong> Phone-managed Pocket Key Manager backup is
+            unavailable. You can use a manual Full Backup file.
           </li>
           <li>
             <strong>iOS.</strong> Live Pocket Key Manager data can be included in iCloud Backup. The
@@ -321,6 +321,24 @@ function PKMPrivacyPage() {
           and recovery. End iT does not receive these backups, operate the backup service, or
           recover your account or data. This backup policy does not include direct Android
           device-to-device transfer or cross-platform transfer.
+        </p>
+        <h3 className="font-semibold text-[#f5f5f5]">Optional Google Drive backup on Android</h3>
+        <p>
+          On Android builds that offer Google Drive backup, the option starts off. If you turn it
+          on, Pocket Key Manager sends a Full Backup directly to private app data in the Google
+          account you select. It uploads while the app is open. A Full Backup may contain
+          operational and personal information, including names, contact details, access records,
+          Bookings, Checkout and Return history, audit history and recorded signature
+          acknowledgements. The app uses your selected Google account to authorize backup and
+          recovery. End iT does not receive the Full Backup or operate the storage service.
+        </p>
+        <p>
+          Each time you enroll, Pocket Key Manager keeps one latest confirmed backup for that
+          enrollment. Pocket Key Manager applies no automatic expiry. Turning Drive backup off or
+          using Reset App stops future uploads from that installation and leaves existing Drive
+          copies in your Google account. You can choose the same account to recover a Full Backup on
+          another compatible Android device. Your Drive storage is governed by Google's terms and
+          privacy policy.
         </p>
         <p>
           Apple, Google, device manufacturers, operating systems, app stores, cloud backup services,
@@ -399,7 +417,10 @@ function PKMPrivacyPage() {
         <p>
           Reset App clears local data. Uninstalling may also clear it. To manage exported files and
           any cloud backups, use the controls at the storage location or with the backup provider.
-          End iT cannot remotely delete your local data or your phone backups.
+          For the Pocket Key Manager Drive copies, turn off uploads where enabled, sign in to the
+          selected Google account in Drive on the web, and use Settings → Manage apps → Pocket Key
+          Manager → Options → Delete hidden app data. End iT cannot remotely delete your local data
+          or your cloud backups.
         </p>
         <p>
           If a user has sent information to End iT through a support request, they may contact{" "}
@@ -463,9 +484,9 @@ function PKMPrivacyPage() {
           app data to End iT servers.
         </p>
         <p>
-          If a user enables phone cloud backup or chooses to send support information or backup
-          files to End iT or another service, the relevant provider may process the information in
-          locations it determines.
+          If a user enables phone cloud backup or Google Drive backup, or chooses to send support
+          information or backup files to End iT or another service, the relevant provider may
+          process the information in locations it determines.
         </p>
         <p>
           Users and organisations should not send sensitive operational data outside approved

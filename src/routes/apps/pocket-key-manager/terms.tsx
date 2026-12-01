@@ -62,7 +62,7 @@ function PKMTermsPage() {
     <AppLegalPage
       app={{ name: "Pocket Key Manager", href: "/apps/pocket-key-manager" }}
       document="terms"
-      lastUpdated="29 November 2026"
+      lastUpdated="1 December 2026"
     >
       <LegalSection title="1. Introduction">
         <p>
@@ -241,13 +241,13 @@ function PKMTermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="8. Phone-managed cloud backup and recovery">
+      <LegalSection title="8. Cloud backup and recovery">
         <p>
           The first public release is planned to allow eligible app data in Android cloud backup on
           Android 12 and later and in iCloud Backup on iOS, when the phone's backup service is
-          enabled. On Android 7 to 11, use a manual Full Backup file. This policy does not include
-          direct Android device-to-device transfer or cross-platform transfer. See the Privacy
-          Policy for what each service can back up.
+          enabled. On Android 7 to 11, phone-managed backup is unavailable and you can use a manual
+          Full Backup file. This policy does not include direct Android device-to-device transfer or
+          cross-platform transfer. See the Privacy Policy for what each service can back up.
         </p>
         <p>
           Your phone and backup provider manage the account, backup timing, retention, and restore.
@@ -255,9 +255,16 @@ function PKMTermsPage() {
           backups, and cannot recover your provider account or restore the backup for you.
         </p>
         <p>
+          On Android builds that offer Google Drive backup, you can choose to back up to private app
+          data in your own Google account. Google provides the storage under its terms and privacy
+          policy. You are responsible for using an authorised account, protecting access to it and
+          managing copies in Drive. End iT receives no copies from this feature and cannot recover
+          your Google account or restore its backups for you.
+        </p>
+        <p>
           If your device is lost, damaged, wiped, replaced, inaccessible, or stolen, recovery
-          depends on a usable manual backup or an available, eligible phone backup. A phone backup
-          may be unavailable or may lack recent changes. Keep a manual Full Backup in an authorised
+          depends on a usable manual, phone-managed or Google Drive backup. A cloud backup may be
+          unavailable or may lack recent changes. Keep a manual Full Backup in an authorised
           location you can access if the device is lost, and test your backup and restore procedures
           before relying on the app in an operational setting.
         </p>
@@ -527,7 +534,9 @@ function PKMTermsPage() {
         <p>
           Reset App in Settings clears the local key-management records, audit history, organisation
           setup, and app settings. Uninstalling the app may also delete local data. Files you
-          exported and any backup held by the phone's provider are managed separately.
+          exported and backups held by the phone's provider are managed separately. Reset App stops
+          Drive uploads on that installation and preserves existing Drive copies. To remove those
+          copies, use the selected account's Google Drive settings.
         </p>
         <p>
           You should export any required backup before resetting or uninstalling, subject to your

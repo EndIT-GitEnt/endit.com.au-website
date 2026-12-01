@@ -143,9 +143,35 @@ function PKMSupportPage() {
                 recovery. Recovery depends on a usable backup from that service.
               </p>
               <p className="mt-3">
-                Use a manual Full Backup on Android 7–11 or when phone backup is unavailable. Direct
-                Android device transfer and transfer between Android and iOS are outside this
-                phone-managed backup policy.
+                Use a manual Full Backup when phone backup is unavailable, including on Android
+                7–11. Direct Android device transfer and transfer between Android and iOS are
+                outside this phone-managed backup policy.
+              </p>
+            </>
+          ),
+        },
+        {
+          title: "Optional Google Drive backup and recovery",
+          children: (
+            <>
+              <p>
+                When Google Drive backup is available on your Android build, open{" "}
+                <strong>More → Backup &amp; Restore</strong>. Choose the Google account and turn on
+                Drive backup. A Full Backup can include operational records and signatures. The app
+                uploads while it is open. Drive backup and recovery support Full Backups up to 64
+                MiB. Use a manual Full Backup file for larger backups.
+              </p>
+              <p className="mt-3">
+                On a replacement Android device, start Drive recovery during setup or in{" "}
+                <strong>Backup &amp; Restore</strong>. Use the same Google account, select a backup
+                and review the preview before confirming. Drive uploads stay off after recovery
+                until you turn them on.
+              </p>
+              <p className="mt-3">
+                Turning off uploads or using Reset App keeps existing Drive copies. To remove them,
+                turn off uploads where enabled and sign in to the same account in Google Drive on
+                the web. Open <strong>Settings → Manage apps</strong>, find Pocket Key Manager and
+                choose <strong>Options → Delete hidden app data</strong>.
               </p>
             </>
           ),
