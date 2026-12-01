@@ -33,13 +33,18 @@ done
 mrl_route=/apps/mini-rent-ledger
 mrl_support_route=$mrl_route/support
 mrl_assets=/assets/app/mini_rent_ledger/web
+mrl_screenshots=/assets/app/mini_rent_ledger/screenshots
+pkm_screenshots=/assets/app/pocket_key_manager/screenshots
 sharing_image=https://endit.com.au$mrl_assets/mrl-social-share-1200x630.jpg
 test "$(grep -Fo "href=\"$mrl_route\"" "$temp_dir/home.html" | wc -l)" -ge 2
+test "$(grep -Fo "src=\"$pkm_screenshots/" "$temp_dir/home.html" | wc -l)" -eq 2
+test "$(grep -Fo "src=\"$mrl_screenshots/" "$temp_dir/home.html" | wc -l)" -eq 2
 curl --fail --silent --show-error --max-time 5 "$origin/apps" -o "$temp_dir/apps.html"
 test "$(grep -Fo "href=\"$mrl_route\"" "$temp_dir/apps.html" | wc -l)" -ge 2
 curl --fail --silent --show-error --max-time 5 "$origin$mrl_route" -o "$temp_dir/mrl.html"
 grep -Fq 'Coming soon on Android and iOS' "$temp_dir/mrl.html"
 grep -Fq 'See Mini Rent Ledger in action' "$temp_dir/mrl.html"
+test "$(grep -Fo "src=\"$mrl_screenshots/" "$temp_dir/mrl.html" | wc -l)" -eq 5
 grep -Fq 'href="https://www.youtube.com/watch?v=wsINtW__nAo"' "$temp_dir/mrl.html"
 if grep -Fq 'src="https://www.youtube-nocookie.com/embed/' "$temp_dir/mrl.html"; then
     printf 'The Mini Rent Ledger video loads before playback is requested.\n' >&2
@@ -51,6 +56,10 @@ grep -Fq 'id="privacy-overview"' "$temp_dir/mrl.html"
 test "$(grep -Fo "href=\"$mrl_support_route\"" "$temp_dir/mrl.html" | wc -l)" -ge 2
 grep -Fq "property=\"og:image\" content=\"$sharing_image\"" "$temp_dir/mrl.html"
 grep -Fq "name=\"twitter:image\" content=\"$sharing_image\"" "$temp_dir/mrl.html"
+
+curl --fail --silent --show-error --max-time 5 "$origin/apps/pocket-key-manager" -o "$temp_dir/pkm.html"
+grep -Fq 'Video preview coming soon' "$temp_dir/pkm.html"
+test "$(grep -Fo "src=\"$pkm_screenshots/" "$temp_dir/pkm.html" | wc -l)" -eq 5
 
 curl --fail --silent --show-error --max-time 5 "$origin/support" -o "$temp_dir/support.html"
 test "$(grep -Fo "href=\"$mrl_support_route\"" "$temp_dir/support.html" | wc -l)" -ge 2
@@ -93,6 +102,11 @@ for asset in mrl-icon-192.png mrl-wordmark-on-dark.svg mrl-social-share-1200x630
     test -s "$temp_dir/asset"
 done
 
+for asset in overdue-rent.png rent-ledger.png properties.png expenses.png bond-history.png; do
+    curl --fail --silent --show-error --max-time 5 "$origin$mrl_screenshots/$asset" -o "$temp_dir/asset"
+    test -s "$temp_dir/asset"
+done
+
 status=$(curl --silent --show-error --max-time 5 --output /dev/null --write-out '%{http_code}' \
     "$origin/missing-route-for-smoke-test")
 test "$status" = 404
@@ -103,4 +117,4 @@ for extension in css js; do
     test -s "$temp_dir/asset"
 done
 
-printf 'Worker served thirteen pages, a 404, built CSS and JavaScript, and MRL branding assets.\n'
+printf 'Worker served thirteen pages, a 404, built CSS and JavaScript, and Mini Rent Ledger branding and screenshots.\n'
