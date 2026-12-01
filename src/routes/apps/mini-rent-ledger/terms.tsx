@@ -120,17 +120,17 @@ function MiniRentLedgerTermsPage() {
         <p>
           You can select a compatible backup file in Settings or during setup. The app validates the
           file and shows a preview. Check that you selected the intended file. Restoring replaces
-          the whole ledger. If there are existing records, the app requires a safety copy and your
-          confirmation before replacing them.
+          the whole ledger. If a ledger already exists, the app requires a safety copy and your
+          confirmation before replacing it.
         </p>
         <p>
           Keep the safety copy if you might need the previous records. Availability of a manual
           backup depends on where you stored it and whether you can still access the file.
         </p>
         <p>
-          To recover from an eligible device backup, choose an available backup through your
-          operating system’s setup or recovery flow. The operating system may restore the ledger
-          before the app opens. End iT cannot retrieve or recover your backups for you.
+          Follow the operating system’s setup or recovery prompts when offered. The operating
+          system may restore an eligible ledger before the app opens. End iT cannot retrieve or
+          recover your backups for you.
         </p>
       </LegalSection>
       <LegalSection title="8. Record changes and history">

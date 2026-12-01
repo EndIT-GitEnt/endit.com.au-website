@@ -122,7 +122,7 @@ function MiniRentLedgerPage() {
       privacy={{
         title: "Local records and backup options",
         paragraphs: [
-          "Create or restore a .mrlbackup file in Settings. Use a local file for offline backup and recovery, or choose a destination such as Google Drive if it appears in the Android file picker.",
+          "Create a .mrlbackup file or restore your ledger from one in Settings. Use a local file for offline backup and recovery, or choose a destination such as Google Drive if it appears in the Android file picker.",
           "Your device’s backup service can also save rental and contact information, depending on your settings and the provider’s limits. Android controls when it backs up and restores eligible data. End iT does not receive these backups or keep a server copy for recovery.",
         ],
         points: privacyPoints,

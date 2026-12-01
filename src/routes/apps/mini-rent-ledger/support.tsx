@@ -108,9 +108,9 @@ function MiniRentLedgerSupportPage() {
           title: "How does recovery from a device backup work?",
           children: (
             <p>
-              During device setup or recovery, follow the operating system’s prompts and choose an
-              available device backup. The operating system can restore an eligible ledger before
-              you open Mini Rent Ledger.
+              Follow the operating system’s setup or recovery prompts when offered. Android can
+              restore an eligible ledger when you install Mini Rent Ledger, before you first open
+              the app.
             </p>
           ),
         },
