@@ -108,10 +108,10 @@ function MiniRentLedgerPrivacyPage() {
         </p>
         <p>
           You can create and restore a local file offline. The Android system file picker may also
-          offer providers such as Google Drive. The picker gives Mini Rent Ledger access to the file
-          you pick to save or restore. Your chosen provider may store or synchronise the file under
-          its own privacy practices. If you move or share a backup, the copy is handled by the
-          destination or recipient you choose.
+          offer providers such as Google Drive. Mini Rent Ledger uses the picker to read or write
+          the file you select. The file provider handles its own sign-in and may store or
+          synchronise that file under its own privacy practices. If you move or share a backup, the
+          copy is handled by the destination or recipient you choose.
         </p>
       </LegalSection>
       <LegalSection title="6. Restoring your ledger">
@@ -135,7 +135,7 @@ function MiniRentLedgerPrivacyPage() {
         <ul className={legalListClass}>
           <li>
             <strong>Android 12 and later.</strong> Eligible system cloud backups may include the
-            ledger. The app retains its exclusion rules for direct device-to-device transfer.
+            ledger. The app’s backup rules exclude the ledger from direct device-to-device transfer.
           </li>
           <li>
             <strong>Android 7–11.</strong> The system uses shared backup and transfer rules.
@@ -167,9 +167,9 @@ function MiniRentLedgerPrivacyPage() {
       <LegalSection title="9. Support Diagnostics">
         <p>
           Support Diagnostics generates a read-only report on your device. The report can include
-          the app version, platform, time of the check, record counts, and technical identifiers or
-          relationships related to an integrity issue. It leaves out names, contact details,
-          addresses, amounts and notes entered in the ledger.
+          the app version and build, platform, database schema version, time of the check, record
+          counts, and technical record identifiers related to an integrity issue. It leaves out
+          names, contact details, addresses, amounts and notes entered in the ledger.
         </p>
         <p>
           You can read the report in the app and choose <strong>Copy diagnostics</strong>. Copying
