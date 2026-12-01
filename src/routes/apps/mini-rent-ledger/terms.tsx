@@ -111,8 +111,9 @@ function MiniRentLedgerTermsPage() {
           authorised recipients.
         </p>
         <p>
-          A manual backup file is a copy of the ledger as it was when you created it. Create a new
-          file to capture later changes.
+          A manual backup file is a copy of the ledger as it was when you created it. On Android you
+          can select a file destination such as Google Drive if the system file picker offers it.
+          Create a new file to capture later changes.
         </p>
       </LegalSection>
       <LegalSection title="7. Replacing a ledger from backup">
@@ -127,9 +128,9 @@ function MiniRentLedgerTermsPage() {
           backup depends on where you stored it and whether you can still access the file.
         </p>
         <p>
-          For device backups, use the operating system’s recovery flow. The operating system may
-          restore the ledger before the app opens. End iT cannot retrieve or recover your backups
-          for you.
+          To recover from an eligible device backup, choose an available backup through your
+          operating system’s setup or recovery flow. The operating system may restore the ledger
+          before the app opens. End iT cannot retrieve or recover your backups for you.
         </p>
       </LegalSection>
       <LegalSection title="8. Record changes and history">
@@ -159,8 +160,9 @@ function MiniRentLedgerTermsPage() {
           sending it rental or contact records.
         </p>
         <p>
-          Your device’s backup provider controls the handling and availability of device backups
-          under its own settings, limits and terms.
+          Your operating system controls when scheduled device backups run and restores eligible
+          data. Availability depends on your device settings and your backup provider’s limits and
+          terms.
         </p>
       </LegalSection>
       <LegalSection title="11. Privacy and support">

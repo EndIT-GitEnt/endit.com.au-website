@@ -99,8 +99,8 @@ function MiniRentLedgerSupportPage() {
               <a href="/apps/mini-rent-ledger/privacy" className={supportLinkClass}>
                 Privacy Policy
               </a>{" "}
-              explains which Android and iOS backup and transfer options can include the ledger. A
-              separate automatic cloud backup feature in the app is still in development.
+              explains which Android and iOS backup and transfer options can include the ledger.
+              Android determines when scheduled device backups run and what data is eligible.
             </p>
           ),
         },
@@ -108,9 +108,9 @@ function MiniRentLedgerSupportPage() {
           title: "How does recovery from a device backup work?",
           children: (
             <p>
-              Use your operating system’s device setup or recovery flow and follow the backup
-              provider’s steps. The operating system can restore the ledger before you open Mini
-              Rent Ledger.
+              During device setup or recovery, follow the operating system’s prompts and choose an
+              available device backup. The operating system can restore an eligible ledger before
+              you open Mini Rent Ledger.
             </p>
           ),
         },
@@ -120,8 +120,9 @@ function MiniRentLedgerSupportPage() {
             <p>
               Open <strong>More → Settings → Ledger backup</strong> and choose{" "}
               <strong>Create backup</strong>. The <code>.mrlbackup</code> file contains readable
-              rental and contact information. Choose where to save it, including a local file
-              location if you’re working offline.
+              rental and contact information. Choose a local location to save it offline. On
+              Android, you can also choose a provider such as Google Drive if it appears in the
+              system file picker. The provider controls whether the file is available offline.
             </p>
           ),
         },
@@ -129,10 +130,11 @@ function MiniRentLedgerSupportPage() {
           title: "How do I restore a backup?",
           children: (
             <p>
-              Choose <strong>Restore backup</strong> in Ledger backup or during setup and select a
-              compatible file. The app validates it and shows a preview for you to review. Restoring
-              replaces the whole ledger. If records already exist, the app requires you to save a
-              safety copy and confirm before replacing them.
+              Choose <strong>Restore backup</strong> in Ledger backup or during setup and use the
+              file picker to open a compatible <code>.mrlbackup</code> file from the location where
+              you saved it. A local file works offline. The app validates the file and shows a
+              preview. Restoring replaces the whole ledger. If a ledger already exists, the app
+              requires you to save a safety copy and confirm the replacement.
             </p>
           ),
         },

@@ -107,10 +107,11 @@ function MiniRentLedgerPrivacyPage() {
           the contents.
         </p>
         <p>
-          A local destination can be used offline. You can also choose a file provider offered by
-          your device. That provider may store or synchronise the file under its own privacy
-          practices. If you move or share a backup, the copy is handled by the destination or
-          recipient you choose.
+          You can create and restore a local file offline. The Android system file picker may also
+          offer providers such as Google Drive. The picker gives Mini Rent Ledger access to the file
+          you pick to save or restore. Your chosen provider may store or synchronise the file under
+          its own privacy practices. If you move or share a backup, the copy is handled by the
+          destination or recipient you choose.
         </p>
       </LegalSection>
       <LegalSection title="6. Restoring your ledger">
@@ -147,9 +148,9 @@ function MiniRentLedgerPrivacyPage() {
           </li>
         </ul>
         <p>
-          The operating system and backup provider control when a device backup runs, how long a
-          copy is kept and whether it can be restored. End iT does not receive these backups. A
-          separate automatic cloud backup feature in the app is still in development.
+          The operating system uses its device backup settings to make eligible copies and recover
+          them during device setup or restoration. The backup provider controls how long copies are
+          kept and which copies are available. End iT does not receive these backups.
         </p>
       </LegalSection>
       <LegalSection title="8. Information sent to End iT for support">
