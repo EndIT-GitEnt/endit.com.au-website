@@ -111,25 +111,26 @@ function MiniRentLedgerTermsPage() {
           authorised recipients.
         </p>
         <p>
-          A manual backup file is a copy of the ledger as it was when you created it. Create a new
-          file to capture later changes.
+          A manual backup file is a copy of the ledger as it was when you created it. On Android you
+          can select a file destination such as Google Drive if the system file picker offers it.
+          Create a new file to capture later changes.
         </p>
       </LegalSection>
       <LegalSection title="7. Replacing a ledger from backup">
         <p>
           You can select a compatible backup file in Settings or during setup. The app validates the
           file and shows a preview. Check that you selected the intended file. Restoring replaces
-          the whole ledger. If there are existing records, the app requires a safety copy and your
-          confirmation before replacing them.
+          the whole ledger. If a ledger already exists, the app requires a safety copy and your
+          confirmation before replacing it.
         </p>
         <p>
           Keep the safety copy if you might need the previous records. Availability of a manual
           backup depends on where you stored it and whether you can still access the file.
         </p>
         <p>
-          For device backups, use the operating system’s recovery flow. The operating system may
-          restore the ledger before the app opens. End iT cannot retrieve or recover your backups
-          for you.
+          Follow the operating system’s setup or recovery prompts when offered. The operating system
+          may restore an eligible ledger before the app opens. End iT cannot retrieve or recover
+          your backups for you.
         </p>
       </LegalSection>
       <LegalSection title="8. Record changes and history">
@@ -159,8 +160,9 @@ function MiniRentLedgerTermsPage() {
           sending it rental or contact records.
         </p>
         <p>
-          Your device’s backup provider controls the handling and availability of device backups
-          under its own settings, limits and terms.
+          Your operating system controls when scheduled device backups run and restores eligible
+          data. Availability depends on your device settings and your backup provider’s limits and
+          terms.
         </p>
       </LegalSection>
       <LegalSection title="11. Privacy and support">

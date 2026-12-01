@@ -107,10 +107,11 @@ function MiniRentLedgerPrivacyPage() {
           the contents.
         </p>
         <p>
-          A local destination can be used offline. You can also choose a file provider offered by
-          your device. That provider may store or synchronise the file under its own privacy
-          practices. If you move or share a backup, the copy is handled by the destination or
-          recipient you choose.
+          You can create and restore a local file offline. The Android system file picker may also
+          offer providers such as Google Drive. Mini Rent Ledger uses the picker to read or write
+          the file you select. The file provider handles its own sign-in and may store or
+          synchronise that file under its own privacy practices. If you move or share a backup, the
+          copy is handled by the destination or recipient you choose.
         </p>
       </LegalSection>
       <LegalSection title="6. Restoring your ledger">
@@ -134,7 +135,7 @@ function MiniRentLedgerPrivacyPage() {
         <ul className={legalListClass}>
           <li>
             <strong>Android 12 and later.</strong> Eligible system cloud backups may include the
-            ledger. The app retains its exclusion rules for direct device-to-device transfer.
+            ledger. The app’s backup rules exclude the ledger from direct device-to-device transfer.
           </li>
           <li>
             <strong>Android 7–11.</strong> The system uses shared backup and transfer rules.
@@ -147,9 +148,9 @@ function MiniRentLedgerPrivacyPage() {
           </li>
         </ul>
         <p>
-          The operating system and backup provider control when a device backup runs, how long a
-          copy is kept and whether it can be restored. End iT does not receive these backups. A
-          separate automatic cloud backup feature in the app is still in development.
+          The operating system uses its device backup settings to make eligible copies and recover
+          them during device setup or restoration. The backup provider controls how long copies are
+          kept and which copies are available. End iT does not receive these backups.
         </p>
       </LegalSection>
       <LegalSection title="8. Information sent to End iT for support">
@@ -162,13 +163,19 @@ function MiniRentLedgerPrivacyPage() {
           remove tenant details, addresses and payment information. If you need help understanding
           what a backup contains, contact us without attaching the file.
         </p>
+        <p>
+          We keep support emails, attachments and any diagnostics you send for up to 12 months after
+          we close your request. We delete sensitive ledger files and screenshots as soon as we no
+          longer need them. If a legal obligation, active dispute or security investigation requires
+          us to keep information longer, we keep only what we need for that purpose.
+        </p>
       </LegalSection>
       <LegalSection title="9. Support Diagnostics">
         <p>
           Support Diagnostics generates a read-only report on your device. The report can include
-          the app version, platform, time of the check, record counts, and technical identifiers or
-          relationships related to an integrity issue. It leaves out names, contact details,
-          addresses, amounts and notes entered in the ledger.
+          the app version and build, platform, database schema version, time of the check, record
+          counts, and technical record identifiers related to an integrity issue. It leaves out
+          names, contact details, addresses, amounts and notes entered in the ledger.
         </p>
         <p>
           You can read the report in the app and choose <strong>Copy diagnostics</strong>. Copying
@@ -200,9 +207,9 @@ function MiniRentLedgerPrivacyPage() {
           <a className={legalLinkClass} href="mailto:support@endit.com.au">
             support@endit.com.au
           </a>{" "}
-          to request access to or correction of information End iT holds about you, or to raise a
-          privacy concern. Explain what you are asking about so we can review your request and
-          respond using the contact details you provide.
+          to request access to or correction of information End iT holds about you, ask us to delete
+          support information sooner, or raise a privacy concern. Explain what you are asking about
+          so we can review your request and respond using the contact details you provide.
         </p>
         <p>
           If the matter remains unresolved and the Office of the Australian Information Commissioner
