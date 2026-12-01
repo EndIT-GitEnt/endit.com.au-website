@@ -48,21 +48,6 @@ function CheckIcon() {
   );
 }
 
-function AndroidIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-    >
-      <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.42.07 2.38.77 3.2.77.81 0 2.35-.95 3.96-.8 1.63.1 2.86.74 3.66 1.92-3.39 1.97-2.83 6.47.83 7.87-.74 2.06-1.71 4.09-3.65 5.12zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
-    </svg>
-  );
-}
-
 function AppleIcon() {
   return (
     <svg
@@ -139,7 +124,6 @@ export function AppOverviewPage({
                 title={`Android release ${availability.status}`}
                 className="inline-flex cursor-not-allowed items-center gap-2.5 rounded border border-[#2a2a2a] bg-[#111] px-6 py-3 text-sm font-semibold text-[#f5f5f5]/30"
               >
-                <AndroidIcon />
                 Android
               </button>
               <button
@@ -323,7 +307,6 @@ export function AppOverviewPage({
             </div>
             <div className="flex flex-wrap gap-4">
               <div className="inline-flex cursor-not-allowed items-center gap-3 rounded border border-[#2a2a2a] bg-[#111] px-6 py-4 opacity-50">
-                <AndroidIcon />
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-[#f5f5f5]/50">
                     Planned for

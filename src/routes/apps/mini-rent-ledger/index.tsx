@@ -40,20 +40,20 @@ const audiences = [
   },
   {
     title: "Room rentals",
-    description: "Track separate rental units and tenancies when renting out individual rooms.",
+    description: "Keep each room’s rental details and tenancies together.",
     Icon: KeyRound,
   },
   {
     title: "Small property portfolios",
-    description: "Keep records for multiple properties and units in one ledger.",
+    description: "Keep records for all your rentals in one ledger.",
     Icon: Building2,
   },
 ];
 
 const features = [
   {
-    title: "Properties and units",
-    description: "Organise your rental rooms and units under their properties.",
+    title: "Properties, rooms and units",
+    description: "Each room or unit is a standalone property record with its own name and address.",
   },
   {
     title: "Tenants and tenancies",
@@ -87,8 +87,9 @@ const features = [
 
 const steps = [
   {
-    title: "Add properties and units",
-    description: "Set up the properties, rooms or units you rent.",
+    title: "Add your rentals",
+    description:
+      "Use Add Property for each rental. Choose Room or Unit as the property type when needed.",
   },
   { title: "Start a tenancy", description: "Add a tenant and enter the rental arrangement." },
   {
