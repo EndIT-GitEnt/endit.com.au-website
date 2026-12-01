@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, House, KeyRound, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Building2, House, KeyRound } from "lucide-react";
 import { AppOverviewPage } from "../../../components/AppOverviewPage";
 import { miniRentLedger } from "../../../lib/mini-rent-ledger";
+import {
+  miniRentLedgerScreenshots,
+  miniRentLedgerScreenshotSize,
+} from "../../../lib/mini-rent-ledger-screenshots";
 
 const title = `${miniRentLedger.name} — End iT`;
 const canonicalUrl = `https://endit.com.au${miniRentLedger.href}`;
@@ -120,78 +123,36 @@ function MiniRentLedgerPage() {
       description={miniRentLedger.description}
       privacyNotice="Works offline and stores your working ledger on your device. Eligible device backups may include a copy of the ledger."
       audiences={audiences}
-      features={{ title: "Rent, bonds and expenses in one ledger", cards: features }}
-      workflow={{ title: "From setting up a tenancy to tracking rent", steps }}
-      demoVideo={<MiniRentLedgerVideo />}
+      features={{
+        title: "Rent, bonds and expenses in one ledger",
+        description: "Review what’s due, what’s been paid and how much is still owing.",
+        cards: features,
+      }}
+      workflow={{
+        title: "From setting up a tenancy to tracking rent",
+        description:
+          "Add rentals → start a tenancy → generate rent periods → record receipts → track expenses → back up the ledger",
+        steps,
+      }}
+      gallery={{ screenshots: miniRentLedgerScreenshots, size: miniRentLedgerScreenshotSize }}
+      video={{
+        youtubeId: previewVideoId,
+        poster: miniRentLedger.sharingImage,
+        title: "Mini Rent Ledger Android preview",
+        description: "30-second Android preview",
+      }}
       privacy={{
         title: "Local records and backup options",
         paragraphs: [
           "Your device’s backup service may include rental and contact information, depending on your settings and the provider’s limits. You choose where to save manual backup files. End iT does not receive your device backups or keep a server copy for recovery. A separate automatic cloud backup feature in the app is still in development.",
         ],
         points: privacyPoints,
-        linkLabel: "Read the Privacy Policy",
-        anchor: "privacy-overview",
       }}
       availability={{
         title: "Coming soon on Android and iOS",
+        description: "Mini Rent Ledger has yet to be released on Google Play or the App Store.",
         status: "coming soon",
       }}
-      includeAllAppsLink
     />
-  );
-}
-
-function MiniRentLedgerVideo() {
-  const [showPlayer, setShowPlayer] = useState(false);
-  const playerRef = useRef<HTMLIFrameElement>(null);
-
-  useEffect(() => {
-    if (showPlayer) playerRef.current?.focus();
-  }, [showPlayer]);
-
-  return (
-    <div className="max-w-3xl">
-      <div className="relative aspect-video min-h-[200px] w-full overflow-hidden rounded-lg bg-[#081929] ring-1 ring-[#2a2a2a]">
-        {showPlayer ? (
-          <iframe
-            ref={playerRef}
-            src={`https://www.youtube-nocookie.com/embed/${previewVideoId}?autoplay=1&playsinline=1`}
-            title="Mini Rent Ledger Android preview"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 size-full border-0"
-          />
-        ) : (
-          <button
-            type="button"
-            onClick={() => setShowPlayer(true)}
-            className="group absolute inset-0 flex size-full cursor-pointer items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#fbbf24]"
-          >
-            <img
-              src={miniRentLedger.sharingImage}
-              alt=""
-              width={1200}
-              height={630}
-              loading="lazy"
-              className="absolute inset-0 size-full object-contain opacity-70"
-            />
-            <span className="relative inline-flex items-center gap-2 rounded-full bg-[#fbbf24] px-4 py-2.5 text-sm font-bold text-[#0a0a0a] transition-colors group-hover:bg-[#fcd34d]">
-              <Play size={16} aria-hidden="true" />
-              Play preview
-            </span>
-          </button>
-        )}
-      </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <p className="text-[#f5f5f5]/60">30-second Android preview</p>
-        <a
-          href={`https://www.youtube.com/watch?v=${previewVideoId}`}
-          className="font-semibold text-[#fbbf24] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbbf24]"
-        >
-          Watch on YouTube
-        </a>
-      </div>
-    </div>
   );
 }

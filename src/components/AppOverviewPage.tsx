@@ -1,6 +1,6 @@
-import type { AriaAttributes, ComponentType, ReactNode } from "react";
-import { cn } from "../lib/utils";
+import type { AriaAttributes, ComponentType } from "react";
 import { AppScreenshotGallery, type ScreenshotGallery } from "./AppScreenshotGallery";
+import { AppVideoPreview, type VideoPreview } from "./AppVideoPreview";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -15,19 +15,16 @@ type AppOverviewPageProps = {
   audiences: readonly (OverviewCard & {
     Icon: ComponentType<{ size?: number; "aria-hidden"?: AriaAttributes["aria-hidden"] }>;
   })[];
-  features: { title: string; description?: string; cards: readonly OverviewCard[] };
-  workflow: { title: string; description?: string; steps: readonly OverviewCard[] };
-  gallery?: ScreenshotGallery;
-  demoVideo?: ReactNode;
+  features: { title: string; description: string; cards: readonly OverviewCard[] };
+  workflow: { title: string; description: string; steps: readonly OverviewCard[] };
+  gallery: ScreenshotGallery;
+  video?: VideoPreview;
   privacy: {
     title: string;
     paragraphs: readonly string[];
     points: readonly string[];
-    linkLabel: string;
-    anchor?: string;
   };
-  availability: { title: string; description?: string; status: string };
-  includeAllAppsLink?: boolean;
+  availability: { title: string; description: string; status: string };
 };
 
 function CheckIcon() {
@@ -74,18 +71,16 @@ export function AppOverviewPage({
   features,
   workflow,
   gallery,
-  demoVideo,
+  video,
   privacy,
   availability,
-  includeAllAppsLink,
 }: AppOverviewPageProps) {
-  const hasGallery = gallery && gallery.screenshots.length > 0;
   const informationLinks = [
-    ...(privacy.anchor ? [{ href: `#${privacy.anchor}`, label: "Privacy overview" }] : []),
+    { href: "#privacy-overview", label: "Privacy overview" },
     { href: `${appPath}/privacy`, label: "Privacy Policy" },
     { href: `${appPath}/terms`, label: "Terms of Use" },
     { href: `${appPath}/support`, label: "Support" },
-    ...(includeAllAppsLink ? [{ href: "/apps", label: "All apps" }] : []),
+    { href: "/apps", label: "All apps" },
   ];
 
   return (
@@ -176,11 +171,9 @@ export function AppOverviewPage({
                 Features
               </p>
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">{features.title}</h2>
-              {features.description && (
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
-                  {features.description}
-                </p>
-              )}
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
+                {features.description}
+              </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {features.cards.map((feature) => (
@@ -202,11 +195,9 @@ export function AppOverviewPage({
                 How it works
               </p>
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">{workflow.title}</h2>
-              {workflow.description && (
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#f5f5f5]/50">
-                  {workflow.description}
-                </p>
-              )}
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#f5f5f5]/50">
+                {workflow.description}
+              </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {workflow.steps.map(({ title, description }, index) => (
@@ -227,39 +218,28 @@ export function AppOverviewPage({
           </div>
         </section>
 
-        {(hasGallery || demoVideo) && (
-          <section className="border-b border-[#1a1a1a] px-6 py-20">
-            <div className="mx-auto max-w-6xl">
-              <div className="mb-10">
-                {hasGallery && (
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
-                    In action
-                  </p>
-                )}
-                <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
-                  {`See ${name} in action`}
-                </h2>
-                {hasGallery && (
-                  <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
-                    {gallery.description}
-                  </p>
-                )}
-              </div>
-              {hasGallery && (
-                <AppScreenshotGallery screenshots={gallery.screenshots} size={gallery.size} />
-              )}
-              {demoVideo}
+        <section className="border-b border-[#1a1a1a] px-6 py-20">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-10">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
+                In action
+              </p>
+              <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
+                {`See ${name} in action`}
+              </h2>
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
+                Screenshots from Android using fictional demo data.
+              </p>
             </div>
-          </section>
-        )}
+            <AppScreenshotGallery screenshots={gallery.screenshots} size={gallery.size} />
+            <AppVideoPreview icon={icon} video={video} />
+          </div>
+        </section>
 
         {/* ── Privacy / Offline-first ── */}
         <section
-          id={privacy.anchor}
-          className={cn(
-            "border-b border-[#1a1a1a] bg-[#0d0d0d] px-6 py-20",
-            privacy.anchor && "scroll-mt-28",
-          )}
+          id="privacy-overview"
+          className="scroll-mt-28 border-b border-[#1a1a1a] bg-[#0d0d0d] px-6 py-20"
         >
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -278,7 +258,7 @@ export function AppOverviewPage({
                     href={`${appPath}/privacy`}
                     className="inline-flex items-center gap-2 rounded border border-[#2a2a2a] px-5 py-2.5 text-sm font-semibold text-[#f5f5f5]/60 transition-colors hover:border-[#fbbf24]/40 hover:text-[#fbbf24]"
                   >
-                    {`${privacy.linkLabel} →`}
+                    Read the full Privacy Policy →
                   </a>
                 </div>
               </div>
@@ -309,11 +289,9 @@ export function AppOverviewPage({
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">
                 {availability.title}
               </h2>
-              {availability.description && (
-                <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
-                  {availability.description}
-                </p>
-              )}
+              <p className="mt-3 max-w-xl text-base leading-relaxed text-[#f5f5f5]/55">
+                {availability.description}
+              </p>
             </div>
             <div className="flex flex-wrap gap-4">
               <div className="inline-flex cursor-not-allowed items-center gap-3 rounded border border-[#2a2a2a] bg-[#111] px-6 py-4 opacity-50">

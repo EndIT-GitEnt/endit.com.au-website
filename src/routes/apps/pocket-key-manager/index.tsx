@@ -180,7 +180,6 @@ function PKMPage() {
         steps,
       }}
       gallery={{
-        description: "Screenshots from an Android development build using fictional demo data.",
         screenshots: pocketKeyManagerScreenshots,
         size: screenshotSize,
       }}
@@ -194,7 +193,6 @@ function PKMPage() {
           "For the first release, eligible app data may be included in your phone’s enabled cloud backup on Android 12 and later or in iCloud Backup on iOS. Your phone’s backup service manages backup and recovery. You can also save a manual Full Backup to a location you choose.",
         ],
         points: privacyPoints,
-        linkLabel: "Read the full Privacy Policy",
       }}
       availability={{
         title: "In development for Android and iOS",

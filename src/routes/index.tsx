@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AppScreenshotDialog } from "../components/AppScreenshotDialog";
 import { miniRentLedger } from "../lib/mini-rent-ledger";
-import { pocketKeyManagerScreenshots, screenshotSize } from "../lib/pocket-key-manager-screenshots";
+import {
+  miniRentLedgerScreenshots,
+  miniRentLedgerScreenshotSize,
+} from "../lib/mini-rent-ledger-screenshots";
+import {
+  pocketKeyManagerScreenshots,
+  screenshotSize as pocketKeyManagerScreenshotSize,
+} from "../lib/pocket-key-manager-screenshots";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 
@@ -148,12 +156,18 @@ const featuredApps = [
     icon: "/assets/app/pocket_key_manager/web/icon-192.png",
     description: "Offline physical key management for properties, workplaces and organisations.",
     release: { status: "In development", availability: "Planned for Android and iOS." },
-    screenshots: pocketKeyManagerScreenshots.slice(0, 2),
+    gallery: {
+      screenshots: pocketKeyManagerScreenshots.slice(0, 2),
+      size: pocketKeyManagerScreenshotSize,
+    },
   },
   {
     ...miniRentLedger,
     release: { status: "Coming soon", availability: "Coming soon for Android and iOS." },
-    screenshots: [],
+    gallery: {
+      screenshots: miniRentLedgerScreenshots.slice(0, 2),
+      size: miniRentLedgerScreenshotSize,
+    },
   },
 ];
 
@@ -253,7 +267,7 @@ function HomePage() {
           </div>
 
           <div className="space-y-6">
-            {featuredApps.map(({ name, href, icon, description, release, screenshots }) => (
+            {featuredApps.map(({ name, href, icon, description, release, gallery }) => (
               <article
                 key={href}
                 className="overflow-hidden rounded border border-[#1e1e1e] bg-[#111]"
@@ -302,25 +316,26 @@ function HomePage() {
                       <ArrowRightIcon />
                     </a>
                   </div>
-                  {screenshots.length > 0 && (
-                    <div className="hidden shrink-0 lg:flex lg:gap-3">
-                      {screenshots.map(({ src, alt }) => (
-                        <div
-                          key={src}
-                          className="w-[78px] overflow-hidden rounded-[1.5rem] border border-[#272727] shadow-[0_4px_24px_rgba(0,0,0,0.5)]"
+                  <div className="mt-6 flex shrink-0 flex-wrap gap-3 lg:mt-0">
+                    {gallery.screenshots.map((screenshot) => (
+                      <AppScreenshotDialog key={screenshot.src} screenshot={screenshot}>
+                        <button
+                          type="button"
+                          aria-label={`View ${name} ${screenshot.caption} screenshot`}
+                          className="w-[78px] cursor-zoom-in overflow-hidden rounded-[1.5rem] border border-[#272727] shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-colors hover:border-[#fbbf24]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbbf24]"
                         >
                           <img
-                            src={src}
-                            alt={alt}
+                            src={screenshot.src}
+                            alt={screenshot.alt}
                             loading="lazy"
                             decoding="async"
-                            {...screenshotSize}
+                            {...gallery.size}
                             className="block w-full"
                           />
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                        </button>
+                      </AppScreenshotDialog>
+                    ))}
+                  </div>
                 </div>
               </article>
             ))}
