@@ -128,9 +128,9 @@ function MiniRentLedgerTermsPage() {
           backup depends on where you stored it and whether you can still access the file.
         </p>
         <p>
-          Follow the operating system’s setup or recovery prompts when offered. The operating
-          system may restore an eligible ledger before the app opens. End iT cannot retrieve or
-          recover your backups for you.
+          Follow the operating system’s setup or recovery prompts when offered. The operating system
+          may restore an eligible ledger before the app opens. End iT cannot retrieve or recover
+          your backups for you.
         </p>
       </LegalSection>
       <LegalSection title="8. Record changes and history">
