@@ -151,7 +151,7 @@ function MiniRentLedgerVideo() {
 
   return (
     <div className="max-w-3xl">
-      <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-lg border border-[#2a2a2a] bg-[#081929]">
+      <div className="relative aspect-video min-h-[200px] overflow-hidden rounded-lg bg-[#081929] ring-1 ring-[#2a2a2a]">
         {showPlayer ? (
           <iframe
             ref={playerRef}
