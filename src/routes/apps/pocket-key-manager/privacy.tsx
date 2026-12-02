@@ -56,7 +56,7 @@ function PKMPrivacyPage() {
     <AppLegalPage
       app={{ name: "Pocket Key Manager", href: "/apps/pocket-key-manager" }}
       document="privacy"
-      lastUpdated="29 November 2026"
+      lastUpdated="2 December 2026"
     >
       <LegalSection title="1. Overview">
         <p>
@@ -304,7 +304,8 @@ function PKMPrivacyPage() {
         <ul className={legalListClass}>
           <li>
             <strong>Android 12 and later.</strong> The live Pocket Key Manager database and app
-            preferences can be included in Android cloud backup.
+            preferences can be included in Android system cloud backup only when Android’s backup
+            service can use its built-in end-to-end encryption.
           </li>
           <li>
             <strong>Android 7 to 11.</strong> Use a manual Full Backup file for Pocket Key Manager
@@ -316,6 +317,10 @@ function PKMPrivacyPage() {
             that backup.
           </li>
         </ul>
+        <p>
+          Full Backup and Import from File work offline with local files, including when cloud
+          backup is off or Android’s required encryption is unavailable.
+        </p>
         <p>
           The device and backup provider control the account, settings, backup timing, retention,
           and recovery. End iT does not receive these backups, operate the backup service, or
@@ -370,6 +375,17 @@ function PKMPrivacyPage() {
           request, troubleshoot the issue, maintain app quality, protect the app, or comply with
           legal obligations.
         </p>
+        <p>
+          We keep support messages, contact details, attachments and any diagnostics you send for up
+          to 12 months after we close your request. This applies to existing and new cases. We
+          review the support mailbox monthly for information due for deletion.
+        </p>
+        <p>
+          We delete sensitive attachments, such as Full Backup files or screenshots showing
+          key-holder information, as soon as we no longer need them. If a legal obligation, active
+          dispute or security investigation requires us to keep information for longer, we retain
+          only what is needed for that purpose.
+        </p>
       </LegalSection>
 
       <LegalSection title="12. Children's privacy">
@@ -402,9 +418,8 @@ function PKMPrivacyPage() {
           End iT cannot remotely delete your local data or your phone backups.
         </p>
         <p>
-          If a user has sent information to End iT through a support request, they may contact{" "}
-          {emailLink} to request deletion of information End iT still holds, subject to any legal,
-          security, or operational retention requirements.
+          To request earlier deletion of information you sent in a support request, email{" "}
+          {emailLink}. The retention exceptions in section 11 apply to those requests.
         </p>
       </LegalSection>
 

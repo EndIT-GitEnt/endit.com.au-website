@@ -190,7 +190,7 @@ function PKMPage() {
           "Operational app data is stored locally on the user's device.",
           "End iT does not collect, receive, access, sell, analyse, track, or transmit operational app data.",
           "Access to the app relies on your device’s screen lock and other access controls.",
-          "For the first release, eligible app data may be included in your phone’s enabled cloud backup on Android 12 and later or in iCloud Backup on iOS. Your phone’s backup service manages backup and recovery. You can also save a manual Full Backup to a location you choose.",
+          "For the first release, eligible app data may be included in your phone’s enabled cloud backup. On Android 12 and later, Pocket Key Manager data is eligible only when Android’s backup service can use its built-in end-to-end encryption. iOS uses iCloud Backup. Full Backup and Import from File work offline with local files, even when cloud backup is unavailable.",
         ],
         points: privacyPoints,
       }}

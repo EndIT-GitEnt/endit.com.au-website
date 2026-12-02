@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppSupportPage } from "../../../components/AppSupportPage";
+import { AppSupportPage, supportLinkClass } from "../../../components/AppSupportPage";
 
 export const Route = createFileRoute("/apps/pocket-key-manager/support")({
   head: () => ({
@@ -104,6 +104,14 @@ function PKMSupportPage() {
             If you believe sharing a backup file is necessary for your support request, please
             discuss this with us by email first.
           </p>
+          <p>
+            See the{" "}
+            <a href="/apps/pocket-key-manager/privacy" className={supportLinkClass}>
+              Privacy Policy
+            </a>{" "}
+            for how long we keep support information. Email support to request earlier deletion of
+            information you sent.
+          </p>
         </>
       }
       recoveryIntro={
@@ -139,13 +147,16 @@ function PKMSupportPage() {
               <p>
                 For the first release, eligible app data can be included in Android system cloud
                 backup on Android 12 or later and in iCloud Backup on iOS when you enable backup in
-                your phone settings. Your phone's backup service controls the account, timing and
-                recovery. Recovery depends on a usable backup from that service.
+                your phone settings. Pocket Key Manager data is eligible for Android cloud backup
+                only when Android’s backup service can use its built-in end-to-end encryption. Your
+                phone's backup service controls the account, timing and recovery. Recovery depends
+                on a usable backup from that service.
               </p>
               <p className="mt-3">
-                Use a manual Full Backup on Android 7–11 or when phone backup is unavailable. Direct
-                Android device transfer and transfer between Android and iOS are outside this
-                phone-managed backup policy.
+                Full Backup and Import from File work offline with local files, including on Android
+                7–11 and when your phone cannot provide the required encryption. Direct Android
+                device transfer and transfer between Android and iOS are outside this phone-managed
+                backup policy.
               </p>
             </>
           ),
