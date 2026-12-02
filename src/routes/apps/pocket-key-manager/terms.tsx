@@ -62,7 +62,7 @@ function PKMTermsPage() {
     <AppLegalPage
       app={{ name: "Pocket Key Manager", href: "/apps/pocket-key-manager" }}
       document="terms"
-      lastUpdated="29 November 2026"
+      lastUpdated="2 December 2026"
     >
       <LegalSection title="1. Introduction">
         <p>
@@ -245,9 +245,15 @@ function PKMTermsPage() {
         <p>
           The first public release is planned to allow eligible app data in Android cloud backup on
           Android 12 and later and in iCloud Backup on iOS, when the phone's backup service is
-          enabled. On Android 7 to 11, use a manual Full Backup file. This policy does not include
-          direct Android device-to-device transfer or cross-platform transfer. See the Privacy
-          Policy for what each service can back up.
+          enabled. Pocket Key Manager data is eligible for Android cloud backup only when Android’s
+          backup service can use its built-in end-to-end encryption. Full Backup and Import from
+          File work offline with local files, including on Android 7 to 11 and when Android’s
+          required encryption is unavailable. This policy does not include direct Android
+          device-to-device transfer or cross-platform transfer. See the{" "}
+          <a href="/apps/pocket-key-manager/privacy" className={legalLinkClass}>
+            Privacy Policy
+          </a>{" "}
+          for what each service can back up.
         </p>
         <p>
           Your phone and backup provider manage the account, backup timing, retention, and restore.
