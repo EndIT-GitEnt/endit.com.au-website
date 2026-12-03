@@ -118,13 +118,20 @@ function MiniRentLedgerSupportPage() {
         {
           title: "How do I create a backup?",
           children: (
-            <p>
-              Open <strong>More → Settings → Ledger backup</strong> and choose{" "}
-              <strong>Create backup</strong>. The <code>.mrlbackup</code> file contains readable
-              rental and contact information. Choose a local location to save it offline. On
-              Android, you can also choose a provider such as Google Drive if it appears in the
-              system file picker. The provider controls whether the file is available offline.
-            </p>
+            <>
+              <p>
+                Open <strong>More → Settings → Ledger backup</strong> and choose{" "}
+                <strong>Create backup</strong>. The <code>.mrlbackup</code> file contains readable
+                rental and contact information. Choose a local location to save it offline. On
+                Android, you can also choose a provider such as Google Drive if it appears in the
+                system file picker. The provider controls whether the file is available offline.
+              </p>
+              <p className="mt-3">
+                On Android, if you see <strong>Share backup</strong> under Ledger backup, you can
+                send a copy to an app such as Google Drive through the system share picker. Mini
+                Rent Ledger confirms the handoff. Check the receiving app to confirm any upload.
+              </p>
+            </>
           ),
         },
         {

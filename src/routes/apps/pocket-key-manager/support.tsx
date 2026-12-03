@@ -132,10 +132,13 @@ function PKMSupportPage() {
                 offline, even with phone backup turned off.
               </p>
               <p className="mt-3">
-                To restore, select <strong>Import from File</strong>, choose a compatible file and
-                review the preview before confirming. A Full Backup restore replaces the current
-                key-management data on the device. Supported older Keys &amp; Locks files can be
-                merged into the current workspace.
+                During first-time setup, choose <strong>Restore from backup</strong> to open a
+                compatible Full Backup before creating an organisation. After setup, open{" "}
+                <strong>More → Backup &amp; Restore</strong> and choose{" "}
+                <strong>Import from File</strong>. Review the preview before confirming. A Full
+                Backup restore replaces the current key-management data on the device. To merge a
+                supported older Keys &amp; Locks file into your current workspace, use{" "}
+                <strong>Import from File</strong> after setup.
               </p>
             </>
           ),
