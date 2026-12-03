@@ -183,6 +183,12 @@ function PKMPage() {
         screenshots: pocketKeyManagerScreenshots,
         size: screenshotSize,
       }}
+      video={{
+        youtubeId: "sauOxhaiyBU",
+        poster: "/assets/app/pocket_key_manager/web/pkm-walkthrough-poster.jpg",
+        title: "Pocket Key Manager Android walkthrough",
+        description: "30-second Android walkthrough",
+      }}
       privacy={{
         title: "Offline-first. No End iT backend. Your operational data stays under your control.",
         paragraphs: [

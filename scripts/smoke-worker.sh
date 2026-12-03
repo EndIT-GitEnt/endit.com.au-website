@@ -35,6 +35,7 @@ mrl_support_route=$mrl_route/support
 mrl_assets=/assets/app/mini_rent_ledger/web
 mrl_screenshots=/assets/app/mini_rent_ledger/screenshots
 pkm_screenshots=/assets/app/pocket_key_manager/screenshots
+pkm_video_poster=/assets/app/pocket_key_manager/web/pkm-walkthrough-poster.jpg
 sharing_image=https://endit.com.au$mrl_assets/mrl-social-share-1200x630.jpg
 test "$(grep -Fo "href=\"$mrl_route\"" "$temp_dir/home.html" | wc -l)" -ge 2
 test "$(grep -Fo "src=\"$pkm_screenshots/" "$temp_dir/home.html" | wc -l)" -eq 2
@@ -58,8 +59,16 @@ grep -Fq "property=\"og:image\" content=\"$sharing_image\"" "$temp_dir/mrl.html"
 grep -Fq "name=\"twitter:image\" content=\"$sharing_image\"" "$temp_dir/mrl.html"
 
 curl --fail --silent --show-error --max-time 5 "$origin/apps/pocket-key-manager" -o "$temp_dir/pkm.html"
-grep -Fq 'Video preview coming soon' "$temp_dir/pkm.html"
+grep -Fq 'Play preview' "$temp_dir/pkm.html"
+grep -Fq 'href="https://www.youtube.com/watch?v=sauOxhaiyBU"' "$temp_dir/pkm.html"
+grep -Fq "src=\"$pkm_video_poster\"" "$temp_dir/pkm.html"
+if grep -Fq 'src="https://www.youtube-nocookie.com/embed/' "$temp_dir/pkm.html"; then
+    printf 'The Pocket Key Manager video loads before playback is requested.\n' >&2
+    exit 1
+fi
 test "$(grep -Fo "src=\"$pkm_screenshots/" "$temp_dir/pkm.html" | wc -l)" -eq 5
+curl --fail --silent --show-error --max-time 5 "$origin$pkm_video_poster" -o "$temp_dir/asset"
+test -s "$temp_dir/asset"
 
 curl --fail --silent --show-error --max-time 5 "$origin/support" -o "$temp_dir/support.html"
 test "$(grep -Fo "href=\"$mrl_support_route\"" "$temp_dir/support.html" | wc -l)" -ge 2
