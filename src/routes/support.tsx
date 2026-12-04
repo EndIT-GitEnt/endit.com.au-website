@@ -68,7 +68,7 @@ function SupportIndexPage() {
               support@endit.com.au
             </a>
           </p>
-          <p className="mt-1 text-sm text-[#f5f5f5]/40">
+          <p className="mt-1 text-sm text-[#f5f5f5]/55">
             PO Box 1188, South Perth WA 6151, Australia
           </p>
         </div>

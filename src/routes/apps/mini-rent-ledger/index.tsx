@@ -7,7 +7,9 @@ import {
   miniRentLedgerScreenshotSize,
 } from "../../../lib/mini-rent-ledger-screenshots";
 
-const title = `${miniRentLedger.name} — End iT`;
+const title = `${miniRentLedger.name} — Offline Rent Tracking for Landlords`;
+const description =
+  "Track rent receipts, bonds and expenses offline for your rental properties, rooms and units. Coming soon for Android and iOS.";
 const canonicalUrl = `https://endit.com.au${miniRentLedger.href}`;
 const sharingImage = `https://endit.com.au${miniRentLedger.sharingImage}`;
 const sharingImageAlt = "Mini Rent Ledger branding with a silver house and orange ledger on navy";
@@ -17,9 +19,9 @@ export const Route = createFileRoute("/apps/mini-rent-ledger/")({
   head: () => ({
     meta: [
       { title },
-      { name: "description", content: miniRentLedger.description },
+      { name: "description", content: description },
       { property: "og:title", content: title },
-      { property: "og:description", content: miniRentLedger.description },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl },
       { property: "og:image", content: sharingImage },
@@ -28,7 +30,7 @@ export const Route = createFileRoute("/apps/mini-rent-ledger/")({
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: sharingImageAlt },
       { name: "twitter:title", content: title },
-      { name: "twitter:description", content: miniRentLedger.description },
+      { name: "twitter:description", content: description },
       { name: "twitter:image", content: sharingImage },
       { name: "twitter:image:alt", content: sharingImageAlt },
     ],
