@@ -20,7 +20,7 @@ const MRL_LINKS = [
 export function SiteFooter() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-[#1e1e1e] bg-[#080808] px-6 py-10">
+    <footer className="border-t border-[#1e1e1e] bg-[#080808] page-gutters py-10">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
           <div>

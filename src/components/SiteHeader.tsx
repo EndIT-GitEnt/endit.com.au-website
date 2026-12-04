@@ -9,7 +9,7 @@ const NAV_LINKS = [
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#1e1e1e] bg-[#0a0a0a]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 page-gutters py-4 sm:flex-row sm:items-center sm:justify-between">
         <a href="/" className="flex items-center gap-3" aria-label="End iT — home">
           <img
             src="/assets/brand/web/endit_logo_square_transparent.png"
@@ -25,7 +25,7 @@ export function SiteHeader() {
           </span>
         </a>
         <nav aria-label="Main navigation">
-          <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <ul className="flex flex-wrap items-center gap-x-[clamp(0.75rem,3vw,1.25rem)] gap-y-1">
             {NAV_LINKS.map(({ href, label }) => (
               <li key={href}>
                 <a

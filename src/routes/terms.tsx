@@ -28,7 +28,7 @@ function TermsIndexPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#f5f5f5]">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-6 py-16">
+      <main className="mx-auto max-w-3xl page-gutters reading-space">
         <div className="mb-10 border-b border-[#1e1e1e] pb-8">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
             Legal
