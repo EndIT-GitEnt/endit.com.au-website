@@ -127,3 +127,7 @@ for extension in css js; do
 done
 
 printf 'Worker served thirteen pages, a 404, built CSS and JavaScript, and Mini Rent Ledger branding and screenshots.\n'
+
+if [ "${1:-}" = "--browser" ]; then
+    node scripts/smoke-layout.mjs "$origin"
+fi

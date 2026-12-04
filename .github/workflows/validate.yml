@@ -37,5 +37,8 @@ jobs:
       - name: Verify the Cloudflare Worker bundle
         run: bun run wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-bundle"
 
-      - name: Smoke test the built Worker
-        run: bash scripts/smoke-worker.sh
+      - name: Install headless Chromium
+        run: bun run playwright install --with-deps --only-shell chromium
+
+      - name: Smoke test the built Worker and responsive layout
+        run: bash scripts/smoke-worker.sh --browser
