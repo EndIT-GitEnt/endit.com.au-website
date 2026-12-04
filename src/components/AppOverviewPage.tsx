@@ -296,21 +296,17 @@ export function AppOverviewPage({
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
-              <div className="inline-flex cursor-not-allowed items-center gap-3 rounded border border-[#2a2a2a] bg-[#111] px-6 py-4 opacity-50">
+              <div className="inline-flex cursor-not-allowed items-center gap-3 rounded border border-[#1a1a1a] bg-[#0e0e0e] px-6 py-4 text-[#f5f5f5]/55">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#f5f5f5]/50">
-                    Planned for
-                  </p>
-                  <p className="text-sm font-bold text-[#f5f5f5]">Google Play</p>
+                  <p className="text-[10px] uppercase tracking-wider">Planned for</p>
+                  <p className="text-sm font-bold text-[#f5f5f5]/70">Google Play</p>
                 </div>
               </div>
-              <div className="inline-flex cursor-not-allowed items-center gap-3 rounded border border-[#2a2a2a] bg-[#111] px-6 py-4 opacity-50">
+              <div className="inline-flex cursor-not-allowed items-center gap-3 rounded border border-[#1a1a1a] bg-[#0e0e0e] px-6 py-4 text-[#f5f5f5]/55">
                 <AppleIcon />
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-[#f5f5f5]/50">
-                    Planned for the
-                  </p>
-                  <p className="text-sm font-bold text-[#f5f5f5]">App Store</p>
+                  <p className="text-[10px] uppercase tracking-wider">Planned for the</p>
+                  <p className="text-sm font-bold text-[#f5f5f5]/70">App Store</p>
                 </div>
               </div>
             </div>

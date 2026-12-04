@@ -49,7 +49,7 @@ export function AppLegalPage({
             Legal
           </p>
           <h1 className="text-4xl font-black tracking-tight">{documentTitles[document]}</h1>
-          <div className="mt-4 space-y-0.5 text-sm text-[#f5f5f5]/45">
+          <div className="mt-4 space-y-0.5 text-sm text-[#f5f5f5]/55">
             <p>{app.name}</p>
             <p>Publisher: End iT</p>
             <p>ABN: 62 445 871 758</p>

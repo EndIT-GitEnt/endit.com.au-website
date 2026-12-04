@@ -149,6 +149,18 @@ const PRINCIPLES = [
 
 // ── Page ───────────────────────────────────────────────────────────────────────
 
+const thumbnailSize = { width: 234, height: 507 };
+const thumbnailSources: Partial<Record<string, string>> = {
+  "/assets/app/pocket_key_manager/screenshots/dashboard.png":
+    "/assets/app/pocket_key_manager/screenshots/dashboard-thumbnail.webp",
+  "/assets/app/pocket_key_manager/screenshots/keys.png":
+    "/assets/app/pocket_key_manager/screenshots/keys-thumbnail.webp",
+  "/assets/app/mini_rent_ledger/screenshots/overdue-rent.png":
+    "/assets/app/mini_rent_ledger/screenshots/overdue-rent-thumbnail.webp",
+  "/assets/app/mini_rent_ledger/screenshots/rent-ledger.png":
+    "/assets/app/mini_rent_ledger/screenshots/rent-ledger-thumbnail.webp",
+};
+
 const featuredApps = [
   {
     name: "Pocket Key Manager",
@@ -175,7 +187,15 @@ function HomePage() {
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-[#f5f5f5]">
       <SiteHeader />
+      <HomeContent />
+      <SiteFooter />
+    </div>
+  );
+}
 
+function HomeContent() {
+  return (
+    <main>
       {/* ── Hero Image ── */}
       <section className="relative overflow-hidden">
         <picture>
@@ -248,7 +268,7 @@ function HomePage() {
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#fbbf24]/10 text-[#fbbf24]">
                   <Icon />
                 </div>
-                <h3 className="mb-2 text-sm font-bold text-[#f5f5f5]">{title}</h3>
+                <h2 className="mb-2 text-sm font-bold text-[#f5f5f5]">{title}</h2>
                 <p className="text-sm leading-relaxed text-[#f5f5f5]/55">{desc}</p>
               </div>
             ))}
@@ -317,24 +337,27 @@ function HomePage() {
                     </a>
                   </div>
                   <div className="mt-6 flex shrink-0 flex-wrap gap-3 lg:mt-0">
-                    {gallery.screenshots.map((screenshot) => (
-                      <AppScreenshotDialog key={screenshot.src} screenshot={screenshot}>
-                        <button
-                          type="button"
-                          aria-label={`View ${name} ${screenshot.caption} screenshot`}
-                          className="w-[78px] cursor-zoom-in overflow-hidden rounded-[1.5rem] border border-[#272727] shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-colors hover:border-[#fbbf24]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbbf24]"
-                        >
-                          <img
-                            src={screenshot.src}
-                            alt={screenshot.alt}
-                            loading="lazy"
-                            decoding="async"
-                            {...gallery.size}
-                            className="block w-full"
-                          />
-                        </button>
-                      </AppScreenshotDialog>
-                    ))}
+                    {gallery.screenshots.map((screenshot) => {
+                      const thumbnailSrc = thumbnailSources[screenshot.src];
+                      return (
+                        <AppScreenshotDialog key={screenshot.src} screenshot={screenshot}>
+                          <button
+                            type="button"
+                            aria-label={`View ${name} ${screenshot.caption} screenshot`}
+                            className="w-[78px] cursor-zoom-in overflow-hidden rounded-[1.5rem] border border-[#272727] shadow-[0_4px_24px_rgba(0,0,0,0.5)] transition-colors hover:border-[#fbbf24]/60 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#fbbf24]"
+                          >
+                            <img
+                              src={thumbnailSrc ?? screenshot.src}
+                              alt={screenshot.alt}
+                              loading="lazy"
+                              decoding="async"
+                              {...(thumbnailSrc ? thumbnailSize : gallery.size)}
+                              className="block w-full"
+                            />
+                          </button>
+                        </AppScreenshotDialog>
+                      );
+                    })}
                   </div>
                 </div>
               </article>
@@ -342,8 +365,6 @@ function HomePage() {
           </div>
         </div>
       </section>
-
-      <SiteFooter />
-    </div>
+    </main>
   );
 }

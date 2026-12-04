@@ -21,6 +21,17 @@ curl --fail --silent --show-error --retry 25 --retry-connrefused --retry-delay 1
     --max-time 5 "$origin/" -o "$temp_dir/home.html"
 kill -0 "$worker_pid"
 grep -Eq '<title>[^<]+</title>' "$temp_dir/home.html"
+grep -Eq '<main([[:space:]]|>)' "$temp_dir/home.html"
+
+curl --fail --silent --show-error --max-time 5 "$origin/robots.txt" -o "$temp_dir/robots.txt"
+grep -Fxq 'Sitemap: https://endit.com.au/sitemap.xml' "$temp_dir/robots.txt"
+curl --fail --silent --show-error --max-time 5 "$origin/sitemap.xml" -o "$temp_dir/sitemap.xml"
+grep -Fq '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' "$temp_dir/sitemap.xml"
+for route in / /apps /privacy /support /terms \
+    /apps/pocket-key-manager{,/privacy,/support,/terms} \
+    /apps/mini-rent-ledger{,/privacy,/support,/terms}; do
+    grep -Fq "<loc>https://endit.com.au$route</loc>" "$temp_dir/sitemap.xml"
+done
 
 for route in \
     /apps /apps/pocket-key-manager /apps/pocket-key-manager/privacy \
@@ -36,10 +47,17 @@ mrl_assets=/assets/app/mini_rent_ledger/web
 mrl_screenshots=/assets/app/mini_rent_ledger/screenshots
 pkm_screenshots=/assets/app/pocket_key_manager/screenshots
 pkm_video_poster=/assets/app/pocket_key_manager/web/pkm-walkthrough-poster.jpg
+pkm_sharing_image=/assets/app/pocket_key_manager/web/pkm-social-share-1200x630.jpg
 sharing_image=https://endit.com.au$mrl_assets/mrl-social-share-1200x630.jpg
 test "$(grep -Fo "href=\"$mrl_route\"" "$temp_dir/home.html" | wc -l)" -ge 2
 test "$(grep -Fo "src=\"$pkm_screenshots/" "$temp_dir/home.html" | wc -l)" -eq 2
 test "$(grep -Fo "src=\"$mrl_screenshots/" "$temp_dir/home.html" | wc -l)" -eq 2
+for thumbnail in "$pkm_screenshots/"{dashboard,keys}-thumbnail.webp \
+    "$mrl_screenshots/"{overdue-rent,rent-ledger}-thumbnail.webp; do
+    grep -Fq "src=\"$thumbnail\"" "$temp_dir/home.html"
+    curl --fail --silent --show-error --max-time 5 "$origin$thumbnail" -o "$temp_dir/asset"
+    test -s "$temp_dir/asset"
+done
 curl --fail --silent --show-error --max-time 5 "$origin/apps" -o "$temp_dir/apps.html"
 test "$(grep -Fo "href=\"$mrl_route\"" "$temp_dir/apps.html" | wc -l)" -ge 2
 curl --fail --silent --show-error --max-time 5 "$origin$mrl_route" -o "$temp_dir/mrl.html"
@@ -62,6 +80,10 @@ curl --fail --silent --show-error --max-time 5 "$origin/apps/pocket-key-manager"
 grep -Fq 'Play preview' "$temp_dir/pkm.html"
 grep -Fq 'href="https://www.youtube.com/watch?v=sauOxhaiyBU"' "$temp_dir/pkm.html"
 grep -Fq "src=\"$pkm_video_poster\"" "$temp_dir/pkm.html"
+grep -Fq "property=\"og:image\" content=\"https://endit.com.au$pkm_sharing_image\"" "$temp_dir/pkm.html"
+grep -Fq "name=\"twitter:image\" content=\"https://endit.com.au$pkm_sharing_image\"" "$temp_dir/pkm.html"
+curl --fail --silent --show-error --max-time 5 "$origin$pkm_sharing_image" -o "$temp_dir/asset"
+test -s "$temp_dir/asset"
 if grep -Fq 'src="https://www.youtube-nocookie.com/embed/' "$temp_dir/pkm.html"; then
     printf 'The Pocket Key Manager video loads before playback is requested.\n' >&2
     exit 1
@@ -127,3 +149,7 @@ for extension in css js; do
 done
 
 printf 'Worker served thirteen pages, a 404, built CSS and JavaScript, and Mini Rent Ledger branding and screenshots.\n'
+
+if [ "${1:-}" = "--browser" ]; then
+    node scripts/smoke-layout.mjs "$origin"
+fi
