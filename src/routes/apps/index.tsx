@@ -34,7 +34,7 @@ function AppsIndexPage() {
 
       <main>
         {/* ── Header ── */}
-        <section className="relative overflow-hidden border-b border-[#1a1a1a] px-6 py-16 sm:py-20">
+        <section className="relative overflow-hidden border-b border-[#1a1a1a] page-gutters section-space">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute right-0 top-0 h-[40vmin] w-[40vmin] translate-x-1/3 -translate-y-1/3 rounded-full bg-[#fbbf24] opacity-[0.04] blur-3xl"
@@ -43,7 +43,9 @@ function AppsIndexPage() {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
               End iT
             </p>
-            <h1 className="text-4xl font-black tracking-tight sm:text-5xl">Apps</h1>
+            <h1 className="text-[clamp(2.25rem,calc(1.75rem+2.5vw),3rem)] leading-none font-black tracking-tight">
+              Apps
+            </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#f5f5f5]/60">
               Practical, privacy-conscious mobile software for real operational problems.
             </p>
@@ -51,9 +53,9 @@ function AppsIndexPage() {
         </section>
 
         {/* ── Apps Grid ── */}
-        <section className="px-6 py-16">
+        <section className="page-gutters reading-space">
           <div className="mx-auto max-w-6xl">
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="card-grid gap-6">
               <AppCard
                 href="/apps/pocket-key-manager"
                 name="Pocket Key Manager"

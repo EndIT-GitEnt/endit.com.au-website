@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0a0a0a] px-6 text-[#f5f5f5]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0a0a0a] page-gutters text-[#f5f5f5]">
       <div className="max-w-md text-center">
         <p className="mb-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
           End iT
@@ -42,7 +42,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0a0a0a] px-6 text-[#f5f5f5]">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0a0a0a] page-gutters text-[#f5f5f5]">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-[#f5f5f5]">
           This page didn't load

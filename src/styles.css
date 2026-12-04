@@ -3,6 +3,23 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@utility page-gutters {
+  padding-inline: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+@utility section-space {
+  padding-block: clamp(3rem, 2.25rem + 3.5vw, 5rem);
+}
+
+@utility reading-space {
+  padding-block: clamp(2.5rem, 1.75rem + 3.5vw, 4rem);
+}
+
+@utility card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min-width, 18rem)), 1fr));
+}
+
 /*
  * Design system definition.
  *

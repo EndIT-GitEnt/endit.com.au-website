@@ -89,7 +89,7 @@ export function AppOverviewPage({
 
       <main>
         {/* ── Hero ── */}
-        <section className="relative overflow-hidden border-b border-[#1a1a1a] px-6 py-24 sm:py-32">
+        <section className="relative overflow-hidden border-b border-[#1a1a1a] page-gutters py-[clamp(4rem,calc(2rem+10vw),8rem)]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#fbbf24] opacity-[0.05] blur-3xl"
@@ -105,7 +105,9 @@ export function AppOverviewPage({
                 className="h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24"
               />
             </div>
-            <h1 className="text-4xl font-black tracking-tight sm:text-5xl md:text-6xl">{name}</h1>
+            <h1 className="text-[clamp(2.25rem,calc(1.5rem+4vw),3.75rem)] leading-none font-black tracking-tight">
+              {name}
+            </h1>
             <p className="mx-auto mt-5 max-w-xl text-xl leading-relaxed text-[#f5f5f5]/70">
               {description}
             </p>
@@ -138,7 +140,7 @@ export function AppOverviewPage({
         </section>
 
         {/* ── Built for ── */}
-        <section className="border-b border-[#1a1a1a] px-6 py-20">
+        <section className="border-b border-[#1a1a1a] page-gutters section-space">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
@@ -146,7 +148,7 @@ export function AppOverviewPage({
               </p>
               <h2 className="text-2xl font-black tracking-tight sm:text-3xl">{`Who uses ${name}`}</h2>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="card-grid gap-4">
               {audiences.map(({ title, description, Icon }) => (
                 <div
                   key={title}
@@ -164,7 +166,7 @@ export function AppOverviewPage({
         </section>
 
         {/* ── Features ── */}
-        <section className="border-b border-[#1a1a1a] bg-[#0d0d0d] px-6 py-20">
+        <section className="border-b border-[#1a1a1a] bg-[#0d0d0d] page-gutters section-space">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
@@ -175,7 +177,7 @@ export function AppOverviewPage({
                 {features.description}
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="card-grid gap-4 [--card-min-width:14rem]">
               {features.cards.map((feature) => (
                 <div key={feature.title} className="rounded border border-[#1e1e1e] bg-[#111] p-5">
                   <div className="mb-3 h-0.5 w-8 rounded-full bg-[#fbbf24]" />
@@ -188,7 +190,7 @@ export function AppOverviewPage({
         </section>
 
         {/* ── How it works ── */}
-        <section className="border-b border-[#1a1a1a] px-6 py-20">
+        <section className="border-b border-[#1a1a1a] page-gutters section-space">
           <div className="mx-auto max-w-6xl">
             <div className="mb-12">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
@@ -199,7 +201,7 @@ export function AppOverviewPage({
                 {workflow.description}
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="card-grid gap-4">
               {workflow.steps.map(({ title, description }, index) => (
                 <div
                   key={title}
@@ -218,7 +220,7 @@ export function AppOverviewPage({
           </div>
         </section>
 
-        <section className="border-b border-[#1a1a1a] px-6 py-20">
+        <section className="border-b border-[#1a1a1a] page-gutters section-space">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
@@ -239,7 +241,7 @@ export function AppOverviewPage({
         {/* ── Privacy / Offline-first ── */}
         <section
           id="privacy-overview"
-          className="scroll-mt-28 border-b border-[#1a1a1a] bg-[#0d0d0d] px-6 py-20"
+          className="scroll-mt-28 border-b border-[#1a1a1a] bg-[#0d0d0d] page-gutters section-space"
         >
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -280,7 +282,7 @@ export function AppOverviewPage({
         </section>
 
         {/* ── Store readiness ── */}
-        <section className="border-b border-[#1a1a1a] px-6 py-20">
+        <section className="border-b border-[#1a1a1a] page-gutters section-space">
           <div className="mx-auto max-w-6xl">
             <div className="mb-10">
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
@@ -312,7 +314,7 @@ export function AppOverviewPage({
         </section>
 
         {/* ── App links ── */}
-        <section className="px-6 py-16">
+        <section className="page-gutters reading-space">
           <div className="mx-auto max-w-6xl">
             <p className="mb-6 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
               App information

@@ -7,9 +7,9 @@ export type ScreenshotGallery = {
 
 export function AppScreenshotGallery({ screenshots, size }: ScreenshotGallery) {
   return (
-    <div className="flex gap-4 overflow-x-auto pb-4 sm:gap-5">
+    <div className="flex gap-[clamp(1rem,2.5vw,1.25rem)] overflow-x-auto pb-4">
       {screenshots.map((screenshot) => (
-        <div key={screenshot.src} className="w-[155px] shrink-0 sm:w-[185px]">
+        <div key={screenshot.src} className="w-[clamp(9.6875rem,24vw,11.5625rem)] shrink-0">
           <AppScreenshotDialog screenshot={screenshot}>
             <button
               type="button"

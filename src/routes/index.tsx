@@ -223,13 +223,13 @@ function HomeContent() {
       </section>
 
       {/* ── Tagline ── */}
-      <section className="relative overflow-hidden px-6 py-20 sm:py-28">
+      <section className="relative overflow-hidden page-gutters py-[clamp(3.5rem,12vw,7rem)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-1/2 h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#fbbf24] opacity-[0.04] blur-3xl"
         />
         <div className="relative mx-auto max-w-4xl text-center">
-          <h1 className="text-4xl font-black tracking-tight sm:text-6xl md:text-7xl">
+          <h1 className="text-[clamp(2.25rem,calc(1rem+5.6vw),4.5rem)] leading-none font-black tracking-tight">
             Offline-first apps for{" "}
             <span className="text-[#fbbf24]">real-world operational control.</span>
           </h1>
@@ -260,9 +260,9 @@ function HomeContent() {
       </section>
 
       {/* ── Principles ── */}
-      <section className="border-t border-[#1a1a1a] px-6 py-12">
+      <section className="border-t border-[#1a1a1a] page-gutters py-12">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="card-grid gap-4">
             {PRINCIPLES.map(({ Icon, title, desc }) => (
               <div key={title} className="rounded border border-[#1e1e1e] bg-[#0f0f0f] p-6">
                 <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#fbbf24]/10 text-[#fbbf24]">
@@ -277,7 +277,7 @@ function HomeContent() {
       </section>
 
       {/* ── Featured Apps ── */}
-      <section className="border-t border-[#1a1a1a] px-6 py-20">
+      <section className="border-t border-[#1a1a1a] page-gutters section-space">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-[#fbbf24]">
@@ -296,7 +296,7 @@ function HomeContent() {
                   aria-hidden="true"
                   className="h-0.5 w-full bg-gradient-to-r from-[#fbbf24]/60 via-[#fbbf24]/20 to-transparent"
                 />
-                <div className="p-8 sm:p-10 lg:flex lg:items-start lg:gap-10">
+                <div className="p-[clamp(1.25rem,4vw,2.5rem)] lg:flex lg:items-start lg:gap-10">
                   <div className="mb-7 shrink-0 lg:mb-0">
                     <img
                       src={icon}

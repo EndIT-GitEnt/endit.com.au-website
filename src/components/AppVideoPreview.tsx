@@ -18,7 +18,7 @@ export function AppVideoPreview({ icon, video }: { icon: string; video?: VideoPr
 
   return (
     <div className="mt-8 max-w-3xl">
-      <div className="relative aspect-video min-h-[200px] w-full overflow-hidden rounded-lg bg-[#081929] ring-1 ring-[#2a2a2a]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-[#081929] ring-1 ring-[#2a2a2a]">
         {!video ? (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-4">
             <img
@@ -27,7 +27,7 @@ export function AppVideoPreview({ icon, video }: { icon: string; video?: VideoPr
               width={192}
               height={192}
               loading="lazy"
-              className="size-20 rounded-2xl object-contain"
+              className="size-[clamp(3rem,12vw,5rem)] rounded-2xl object-contain"
             />
             <p className="text-sm font-semibold text-[#f5f5f5]/75">Video preview coming soon</p>
           </div>
