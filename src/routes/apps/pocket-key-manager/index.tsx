@@ -13,33 +13,35 @@ import {
   screenshotSize,
 } from "../../../lib/pocket-key-manager-screenshots";
 
+const appPath = "/apps/pocket-key-manager";
+const title = "Pocket Key Manager — Offline Physical Key Tracking";
+const description =
+  "Track physical key copies, bookings, checkouts and returns offline. Pocket Key Manager is in development for Android and iOS.";
+const canonicalUrl = `https://endit.com.au${appPath}`;
+const sharingImage =
+  "https://endit.com.au/assets/app/pocket_key_manager/web/pkm-social-share-1200x630.jpg";
+const sharingImageAlt = "Pocket Key Manager branding with a silver shield and orange key on navy";
+
 export const Route = createFileRoute("/apps/pocket-key-manager/")({
   head: () => ({
     meta: [
-      { title: "Pocket Key Manager — End iT" },
-      {
-        name: "description",
-        content:
-          "Pocket Key Manager is an offline-first mobile app for managing physical keys across properties, workplaces, facilities, mining, industrial sites and organisations. In development for Android and iOS.",
-      },
-      { property: "og:title", content: "Pocket Key Manager — End iT" },
-      {
-        property: "og:description",
-        content:
-          "Offline physical key management for properties, workplaces and organisations. In development for Android and iOS.",
-      },
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      {
-        property: "og:url",
-        content: "https://endit.com.au/apps/pocket-key-manager",
-      },
+      { property: "og:url", content: canonicalUrl },
+      { property: "og:image", content: sharingImage },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: sharingImageAlt },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: sharingImage },
+      { name: "twitter:image:alt", content: sharingImageAlt },
     ],
-    links: [
-      {
-        rel: "canonical",
-        href: "https://endit.com.au/apps/pocket-key-manager",
-      },
-    ],
+    links: [{ rel: "canonical", href: canonicalUrl }],
   }),
   component: PKMPage,
 });
@@ -162,7 +164,7 @@ function PKMPage() {
   return (
     <AppOverviewPage
       name="Pocket Key Manager"
-      appPath="/apps/pocket-key-manager"
+      appPath={appPath}
       icon="/assets/app/pocket_key_manager/web/icon-192.png"
       description="Offline physical key management for properties, workplaces and organisations."
       privacyNotice="Offline-first. No End iT backend. Your operational data stays under your control."

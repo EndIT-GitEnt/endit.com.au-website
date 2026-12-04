@@ -26,7 +26,7 @@ export function AppScreenshotGallery({ screenshots, size }: ScreenshotGallery) {
                   className="block w-full"
                 />
               </div>
-              <p className="mt-2.5 text-center text-xs text-[#f5f5f5]/40 transition-colors group-hover:text-[#f5f5f5]/60">
+              <p className="mt-2.5 text-center text-xs text-[#f5f5f5]/55 transition-colors group-hover:text-[#f5f5f5]/70">
                 {screenshot.caption}
               </p>
             </button>
