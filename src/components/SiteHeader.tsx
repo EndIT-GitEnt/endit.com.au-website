@@ -12,10 +12,12 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 page-gutters py-4 sm:flex-row sm:items-center sm:justify-between">
         <a href="/" className="flex items-center gap-3" aria-label="End iT — home">
           <img
-            src="/assets/brand/web/endit_logo_square_transparent.png"
+            src="/assets/brand/web/Favicons/transparent/favicon-96x96.png"
             alt=""
             aria-hidden="true"
-            className="h-8 w-8 object-contain"
+            width={32}
+            height={32}
+            className="size-8 shrink-0 object-contain"
             onError={(e) => {
               e.currentTarget.style.display = "none";
             }}
