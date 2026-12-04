@@ -6,6 +6,7 @@ This repository serves the public End iT website, including product, support, pr
 
 - Follow the [file-based routing conventions](src/routes/README.md). The shared site shell is `src/routes/__root.tsx`. Make route changes in `src/routes/` and let TanStack regenerate `src/routeTree.gen.ts`.
 - Keep app-specific content under `src/routes/apps/<slug>/`. Use `AppOverviewPage`, `AppSupportPage`, and `AppLegalPage` in `src/components/` for the shared presentation.
+- Use the shared `page-gutters`, `section-space`, `reading-space`, and `card-grid` utilities in [the stylesheet](src/styles.css) for fluid layouts. Keep prose widths capped for readability and check changed layouts at phone, tablet, and desktop widths.
 - Keep app artwork under `public/assets/app/` and End iT branding under `public/assets/brand/`. Match filename casing exactly. See the [Mini Rent Ledger branding guide](docs/mini-rent-ledger-branding.md) for current artwork and link conventions.
 
 ## Product pages and public copy
