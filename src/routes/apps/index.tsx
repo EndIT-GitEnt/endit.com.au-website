@@ -64,7 +64,10 @@ function AppsIndexPage() {
                 status="In development"
                 description="Offline-first mobile app for managing physical keys across properties, workplaces, facilities, mining, industrial sites and organisations."
               />
-              <AppCard {...miniRentLedger} />
+              <AppCard
+                {...miniRentLedger}
+                description="Offline rent tracking for small landlords who manage rooms and properties. Log bonds and expenses."
+              />
             </div>
           </div>
         </section>
