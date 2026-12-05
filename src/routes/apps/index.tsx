@@ -66,7 +66,7 @@ function AppsIndexPage() {
               />
               <AppCard
                 {...miniRentLedger}
-                description="Offline rent tracking for small landlords who manage rooms and properties, with records for bonds and expenses."
+                description="Offline rent tracking for small landlords who manage rooms and properties. Log bonds and expenses."
               />
             </div>
           </div>
