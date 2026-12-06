@@ -70,8 +70,9 @@ function MiniRentLedgerSupportPage() {
       privacyNote={
         <>
           <p>
-            Keep tenant details, property addresses, payment information and backup files out of
-            your support email. A backup file contains readable rental and contact information.
+            Keep tenant details, property addresses, payment information, backup files and
+            original-ledger archives out of your support email. Both file types can contain readable
+            rental and contact information.
           </p>
           <p>
             If you think a file is needed, describe the issue by email first. See the{" "}
@@ -137,13 +138,22 @@ function MiniRentLedgerSupportPage() {
         {
           title: "How do I restore a backup?",
           children: (
-            <p>
-              Choose <strong>Restore backup</strong> in Ledger backup or during setup and use the
-              file picker to open a compatible <code>.mrlbackup</code> file from the location where
-              you saved it. A local file works offline. The app validates the file and shows a
-              preview. Restoring replaces the whole ledger. If a ledger already exists, the app
-              requires you to save a safety copy and confirm the replacement.
-            </p>
+            <>
+              <p>
+                Choose <strong>Restore backup</strong> in Ledger backup or during setup and use the
+                file picker to open a compatible <code>.mrlbackup</code> file from the location
+                where you saved it. A local file works offline. The app validates the file and shows
+                a preview. Restoring replaces the whole ledger. For a healthy existing ledger, the
+                app requires you to save a backup copy and confirm the replacement.
+              </p>
+              <p className="mt-3">
+                If the app offers <strong>Recover damaged ledger</strong>, choose a valid{" "}
+                <code>.mrlbackup</code> file, save the original ledger archive somewhere private,
+                then confirm replacement. The <code>.tar</code> archive preserves the original
+                database for separate recovery. Only <code>.mrlbackup</code> files can be restored
+                through the app.
+              </p>
+            </>
           ),
         },
       ]}
