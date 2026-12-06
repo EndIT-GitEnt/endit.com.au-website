@@ -35,7 +35,7 @@ function MiniRentLedgerPrivacyPage() {
     <AppLegalPage
       app={miniRentLedger}
       document="privacy"
-      lastUpdated={<time dateTime="2026-11-29">29 November 2026</time>}
+      lastUpdated={<time dateTime="2026-12-06">6 December 2026</time>}
       showRelatedLinks
     >
       <p className={legalProseClass}>
@@ -117,8 +117,15 @@ function MiniRentLedgerPrivacyPage() {
       <LegalSection title="6. Restoring your ledger">
         <p>
           You can select a backup to restore in Settings or during first setup. The app checks
-          compatibility and validity and shows a preview before replacing the ledger. If a ledger
-          already exists, the app asks you to save a safety copy and confirm the replacement.
+          compatibility and validity and shows a preview before replacing the ledger. For a healthy
+          existing ledger, the app asks you to save a backup copy and confirm the replacement.
+        </p>
+        <p>
+          If the current ledger cannot be opened or backed up normally, the app may offer
+          damaged-ledger recovery. Before replacing the ledger, the app asks you to save a separate
+          copy of the original database files as a <code>.tar</code> archive. It can contain
+          readable rental and contact information. You choose where to save the archive. Keep it
+          private and use a valid <code>.mrlbackup</code> file to restore the ledger.
         </p>
         <p>
           The operating system may restore a ledger from a device backup before the app opens.
@@ -161,7 +168,7 @@ function MiniRentLedgerPrivacyPage() {
         <p>
           Describe the problem and send only what helps explain it. Before sending a screenshot,
           remove tenant details, addresses and payment information. If you need help understanding
-          what a backup contains, contact us without attaching the file.
+          what a backup or original-ledger archive contains, contact us without attaching the file.
         </p>
         <p>
           We keep support emails, attachments and any diagnostics you send for up to 12 months after
